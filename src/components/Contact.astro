@@ -1,16 +1,24 @@
 ---
-import { contactSection, contact, profile, practiceAreas } from '../data/site';
+import { contactSection, contact, practiceAreas } from '../data/site';
 const waLink = contact.whatsappLink();
+
+const eyebrowLight =
+  "inline-flex items-center gap-[0.6rem] font-sans text-2xs font-semibold tracking-[0.02em] text-[oklch(0.85_0.05_72)] before:h-px before:w-7 before:bg-accent before:content-['']";
+const btnOnDark =
+  'inline-flex items-center justify-center gap-[0.55rem] rounded-btn bg-primary-ink px-6 py-[0.85rem] text-step-0 font-semibold leading-none text-primary transition-[transform,background-color,box-shadow] duration-150 ease-out-quint hover:-translate-y-0.5 hover:bg-bg hover:shadow-float active:translate-y-0 [&>svg]:h-[1.15em] [&>svg]:w-[1.15em]';
+const label = 'text-[0.85rem] font-semibold text-[oklch(0.9_0.02_40)]';
+const field =
+  'w-full rounded-btn border border-transparent bg-bg px-[0.95rem] py-[0.8rem] text-ink transition-shadow duration-150 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--color-accent)]';
 ---
 
-<section class="section contact" id="contato">
-  <div class="container contact-grid">
-    <div class="contact-copy" data-reveal>
-      <p class="eyebrow eyebrow--light">Contato</p>
-      <h2>{contactSection.title}</h2>
-      <p class="contact-intro">{contactSection.intro}</p>
+<section id="contato" class="contact relative overflow-clip bg-primary py-[var(--spacing-section)] text-primary-ink">
+  <div class="relative z-10 mx-auto grid w-full max-w-[72rem] items-start gap-10 px-[clamp(1.25rem,0.5rem+3vw,2.5rem)] md:grid-cols-2 md:gap-16">
+    <div data-reveal>
+      <p class={eyebrowLight}>Contato</p>
+      <h2 class="mt-6 max-w-[16ch] text-step-4 text-primary-ink">{contactSection.title}</h2>
+      <p class="mt-6 max-w-[46ch] text-step-1 leading-[1.6] text-[oklch(0.9_0.02_40)]">{contactSection.intro}</p>
 
-      <a class="btn btn--on-dark contact-wa" href={waLink} target="_blank" rel="noopener">
+      <a class={`${btnOnDark} mt-10`} href={waLink} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
           ><path
             d="M12.04 2.5c-5.24 0-9.5 4.24-9.5 9.47 0 1.67.44 3.3 1.28 4.74L2.5 21.5l4.94-1.29a9.5 9.5 0 0 0 4.6 1.17h.01c5.23 0 9.49-4.24 9.49-9.47a9.4 9.4 0 0 0-2.78-6.7 9.43 9.43 0 0 0-6.72-2.71Zm5.56 13.4c-.24.66-1.39 1.26-1.9 1.3-.49.05-.94.24-3.17-.66-2.68-1.05-4.38-3.8-4.51-3.97-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.93-2.21.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16 0 .38-.06.59.45.24.57.8 1.98.87 2.12.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.28-.12.54.15.26.68 1.11 1.45 1.8.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.35-.22.59-.13.24.09 1.51.71 1.77.84.26.13.43.2.5.31.06.11.06.64-.18 1.3Z"
@@ -19,226 +27,53 @@ const waLink = contact.whatsappLink();
         {contact.whatsappDisplay}
       </a>
 
-      <ul class="contact-facts">
-        <li>
-          <span class="fact-label">Atendimento</span>
-          <span>{contact.location}</span>
+      <ul class="mt-16 grid gap-4 border-t border-[oklch(1_0_0/0.18)] pt-10">
+        <li class="grid gap-[0.2rem]">
+          <span class="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[oklch(0.82_0.05_72)]">Atendimento</span>
+          <span class="text-[oklch(0.94_0.01_40)]">{contact.location}</span>
         </li>
-        <li>
-          <span class="fact-label">Áreas</span>
-          <span>Direito Civil e do Consumidor</span>
+        <li class="grid gap-[0.2rem]">
+          <span class="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[oklch(0.82_0.05_72)]">Áreas</span>
+          <span class="text-[oklch(0.94_0.01_40)]">Direito Civil e do Consumidor</span>
         </li>
       </ul>
     </div>
 
-    <form class="contact-form" data-wa-form data-reveal style="--reveal-delay: 120ms">
-      <div class="field">
-        <label for="cf-name">Seu nome</label>
-        <input id="cf-name" name="name" type="text" autocomplete="name" required />
+    <form
+      class="grid gap-[1.1rem] rounded-panel border border-[oklch(1_0_0/0.16)] bg-[oklch(1_0_0/0.06)] p-[clamp(1.5rem,3vw,2.25rem)] backdrop-blur-[4px]"
+      data-wa-form
+      data-reveal
+      style="--reveal-delay: 120ms"
+    >
+      <div class="grid gap-[0.45rem]">
+        <label class={label} for="cf-name">Seu nome</label>
+        <input class={field} id="cf-name" name="name" type="text" autocomplete="name" required />
       </div>
-      <div class="field">
-        <label for="cf-subject">Assunto</label>
-        <select id="cf-subject" name="subject">
+      <div class="grid gap-[0.45rem]">
+        <label class={label} for="cf-subject">Assunto</label>
+        <select class={field} id="cf-subject" name="subject">
           {practiceAreas.areas.map((a) => <option value={a.name}>{a.name}</option>)}
           <option value="Outro assunto">Outro assunto</option>
         </select>
       </div>
-      <div class="field">
-        <label for="cf-message">Como posso ajudar?</label>
-        <textarea id="cf-message" name="message" rows="4" required
+      <div class="grid gap-[0.45rem]">
+        <label class={label} for="cf-message">Como posso ajudar?</label>
+        <textarea class={`${field} min-h-24 resize-y`} id="cf-message" name="message" rows="4" required
           placeholder="Conte resumidamente o que está acontecendo."></textarea>
       </div>
-      <button class="btn btn--on-dark form-submit" type="submit">
-        Enviar pelo WhatsApp
-      </button>
-      <p class="form-note">{contactSection.formNote}</p>
+      <button class={`${btnOnDark} mt-1 w-full`} type="submit">Enviar pelo WhatsApp</button>
+      <p class="text-center text-[0.82rem] leading-[1.5] text-[oklch(0.86_0.02_40)]">{contactSection.formNote}</p>
     </form>
   </div>
 </section>
 
 <style>
-  /* — primitivas usadas por este componente — */
-  .section {
-    padding-block: var(--section-y);
-  }
-  .container {
-    width: 100%;
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
-  }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-sans);
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--primary);
-  }
-  .eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    background: var(--accent-deep);
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.85rem 1.5rem;
-    font-family: var(--font-sans);
-    font-size: var(--step-0);
-    font-weight: 600;
-    line-height: 1;
-    color: var(--primary-ink);
-    background: var(--primary);
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    transition: transform var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out),
-      box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-  }
-  .btn:active {
-    transform: translateY(0);
-  }
-  .btn svg {
-    width: 1.15em;
-    height: 1.15em;
-  }
-  .btn--on-dark {
-    color: var(--primary);
-    background: var(--primary-ink);
-  }
-  .btn--on-dark:hover {
-    background: var(--bg);
-  }
-
-  /* — estilo próprio do contato — */
-  .contact {
-    background: var(--primary);
-    color: var(--primary-ink);
-    position: relative;
-    overflow: clip;
-  }
   .contact::before {
     content: '';
     position: absolute;
     inset: 0;
     background: radial-gradient(70% 60% at 100% 0%, oklch(0.5 0.13 30), transparent 60%);
     pointer-events: none;
-  }
-  .contact-grid {
-    position: relative;
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4rem);
-    align-items: start;
-  }
-  .contact h2 {
-    color: var(--primary-ink);
-    margin-top: var(--space-md);
-    max-width: 16ch;
-  }
-  .eyebrow--light {
-    color: oklch(0.85 0.05 72);
-  }
-  .eyebrow--light::before {
-    background: var(--accent);
-  }
-  .contact-intro {
-    margin-top: var(--space-md);
-    max-width: 46ch;
-    color: oklch(0.9 0.02 40);
-    font-size: var(--step-1);
-    line-height: 1.6;
-  }
-  .contact-wa {
-    margin-top: var(--space-lg);
-  }
-  .contact-facts {
-    display: grid;
-    gap: 1rem;
-    margin-top: var(--space-xl);
-    padding-top: var(--space-lg);
-    border-top: 1px solid oklch(1 0 0 / 0.18);
-  }
-  .contact-facts li {
-    display: grid;
-    gap: 0.2rem;
-  }
-  .fact-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: oklch(0.82 0.05 72);
-  }
-  .contact-facts li span:last-child {
-    color: oklch(0.94 0.01 40);
-  }
-
-  /* Formulário */
-  .contact-form {
-    display: grid;
-    gap: 1.1rem;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    background: oklch(1 0 0 / 0.06);
-    border: 1px solid oklch(1 0 0 / 0.16);
-    border-radius: var(--radius-lg);
-    backdrop-filter: blur(4px);
-  }
-  .field {
-    display: grid;
-    gap: 0.45rem;
-  }
-  .field label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: oklch(0.9 0.02 40);
-  }
-  .field input,
-  .field select,
-  .field textarea {
-    width: 100%;
-    padding: 0.8rem 0.95rem;
-    background: var(--bg);
-    color: var(--ink);
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    transition: box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .field textarea {
-    resize: vertical;
-    min-height: 6rem;
-  }
-  .field input:focus-visible,
-  .field select:focus-visible,
-  .field textarea:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--accent);
-  }
-  .form-submit {
-    margin-top: 0.25rem;
-    width: 100%;
-  }
-  .form-note {
-    font-size: 0.82rem;
-    color: oklch(0.86 0.02 40);
-    text-align: center;
-    line-height: 1.5;
-  }
-
-  @media (min-width: 860px) {
-    .contact-grid {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 </style>
 

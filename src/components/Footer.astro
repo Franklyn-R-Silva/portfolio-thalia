@@ -2,135 +2,39 @@
 import Monogram from './Monogram.astro';
 import { profile, nav, legalNotice, contact } from '../data/site';
 const year = new Date().getFullYear();
+const linkCls = 'w-fit text-[oklch(0.85_0.01_40)] transition-colors duration-150 hover:text-[oklch(0.97_0.01_40)]';
 ---
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a class="footer-logo" href="#top" aria-label={`${profile.shortName} — início`}>
+<footer class="bg-footer pt-24 text-[oklch(0.86_0.01_40)]">
+  <div class="mx-auto grid w-full max-w-[72rem] gap-12 px-[clamp(1.25rem,0.5rem+3vw,2.5rem)] pb-16 md:grid-cols-[1.6fr_1fr_1.2fr] md:gap-16">
+    <div>
+      <a href="#top" class="inline-flex items-center gap-[0.7rem]" aria-label={`${profile.shortName} — início`}>
         <Monogram size={40} />
         <span>
-          <strong>{profile.shortName}</strong>
-          <span>{profile.role} · {profile.oab}</span>
+          <strong class="block font-serif text-[1.1rem] text-[oklch(0.97_0.01_40)]">{profile.shortName}</strong>
+          <span class="text-[0.75rem] tracking-[0.04em] text-[oklch(0.72_0.02_40)]">{profile.role} · {profile.oab}</span>
         </span>
       </a>
-      <p class="footer-tagline">{profile.tagline}</p>
+      <p class="mt-6 max-w-[34ch] leading-relaxed text-[oklch(0.78_0.015_40)]">{profile.tagline}</p>
     </div>
 
-    <nav class="footer-nav" aria-label="Rodapé">
-      <span class="footer-nav-title">Navegação</span>
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <nav class="flex flex-col gap-[0.7rem]" aria-label="Rodapé">
+      <span class="mb-1 text-[0.75rem] font-bold uppercase tracking-[0.1em] text-accent">Navegação</span>
+      {nav.map((item) => <a href={item.href} class={linkCls}>{item.label}</a>)}
     </nav>
 
-    <div class="footer-contact">
-      <span class="footer-nav-title">Contato</span>
-      <a href={contact.whatsappLink()} target="_blank" rel="noopener">WhatsApp · {contact.whatsappDisplay}</a>
-      <span>{contact.location}</span>
+    <div class="flex flex-col gap-[0.7rem]">
+      <span class="mb-1 text-[0.75rem] font-bold uppercase tracking-[0.1em] text-accent">Contato</span>
+      <a href={contact.whatsappLink()} target="_blank" rel="noopener" class={linkCls}>WhatsApp · {contact.whatsappDisplay}</a>
+      <span class="text-[oklch(0.78_0.015_40)]">{contact.location}</span>
     </div>
   </div>
 
-  <div class="container footer-legal">
-    <p>{legalNotice}</p>
-    <div class="footer-base">
+  <div class="mx-auto w-full max-w-[72rem] border-t border-[oklch(1_0_0/0.1)] px-[clamp(1.25rem,0.5rem+3vw,2.5rem)] py-10">
+    <p class="max-w-[90ch] text-[0.82rem] leading-relaxed text-[oklch(0.66_0.015_40)]">{legalNotice}</p>
+    <div class="mt-6 flex flex-wrap justify-between gap-3 text-[0.82rem] text-[oklch(0.62_0.015_40)]">
       <span>© {year} {profile.name}. Todos os direitos reservados.</span>
-      <a class="to-top" href="#top">Voltar ao topo ↑</a>
+      <a href="#top" class="text-[oklch(0.82_0.02_72)] transition-colors hover:text-[oklch(0.92_0.04_72)]">Voltar ao topo ↑</a>
     </div>
   </div>
 </footer>
-
-<style>
-  /* — primitiva usada por este componente — */
-  .container {
-    width: 100%;
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
-  }
-
-  /* — estilo próprio do rodapé — */
-  .site-footer {
-    background: oklch(0.19 0.014 34);
-    color: oklch(0.86 0.01 40);
-    padding-top: var(--space-2xl);
-  }
-  .footer-inner {
-    display: grid;
-    gap: var(--space-xl);
-    padding-bottom: var(--space-xl);
-  }
-  .footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    color: oklch(0.9 0.03 40);
-  }
-  .footer-logo strong {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    color: oklch(0.97 0.01 40);
-  }
-  .footer-logo span span {
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: oklch(0.72 0.02 40);
-  }
-  .footer-tagline {
-    margin-top: var(--space-md);
-    max-width: 34ch;
-    color: oklch(0.78 0.015 40);
-    line-height: 1.6;
-  }
-  .footer-nav,
-  .footer-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-  .footer-nav-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.35rem;
-  }
-  .footer-nav a,
-  .footer-contact a {
-    color: oklch(0.85 0.01 40);
-    transition: color var(--dur-fast) var(--ease-out);
-    width: fit-content;
-  }
-  .footer-nav a:hover,
-  .footer-contact a:hover {
-    color: oklch(0.97 0.01 40);
-  }
-  .footer-legal {
-    padding-block: var(--space-lg);
-    border-top: 1px solid oklch(1 0 0 / 0.1);
-  }
-  .footer-legal p {
-    font-size: 0.82rem;
-    color: oklch(0.66 0.015 40);
-    line-height: 1.6;
-    max-width: 90ch;
-  }
-  .footer-base {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: var(--space-md);
-    font-size: 0.82rem;
-    color: oklch(0.62 0.015 40);
-  }
-  .to-top {
-    color: oklch(0.82 0.02 72);
-  }
-
-  @media (min-width: 760px) {
-    .footer-inner {
-      grid-template-columns: 1.6fr 1fr 1.2fr;
-    }
-  }
-</style>

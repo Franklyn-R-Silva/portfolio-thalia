@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 
 // Site estático — deploy direto no Cloudflare Pages (pasta `dist`).
 // Ajuste `site` para o domínio final antes do build de produção
@@ -12,5 +13,8 @@ export default defineConfig({
   },
   devToolbar: {
     enabled: false,
+  },
+  vite: {
+    plugins: [tailwindcss()],
   },
 });

@@ -70,24 +70,11 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <style>
-      /* estilo próprio deste layout */
-      .skip-link {
-        position: absolute;
-        left: 1rem;
-        top: -3rem;
-        z-index: var(--z-toast);
-        padding: 0.65rem 1rem;
-        background: var(--primary);
-        color: var(--primary-ink);
-        border-radius: var(--radius-sm);
-        transition: top var(--dur-fast) var(--ease-out);
-      }
-      .skip-link:focus {
-        top: 1rem;
-      }
-    </style>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a
+      href="#conteudo"
+      class="absolute left-4 top-[-3rem] z-[var(--z-toast)] rounded-btn bg-primary px-4 py-[0.65rem] text-primary-ink transition-[top] duration-150 ease-out-quint focus:top-4"
+      >Pular para o conteúdo</a
+    >
     <slot />
 
     <script>

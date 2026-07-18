@@ -1,23 +1,31 @@
 ---
 import { approach } from '../data/site';
+const eyebrow =
+  "inline-flex items-center gap-[0.6rem] font-sans text-2xs font-semibold tracking-[0.02em] text-primary before:h-px before:w-7 before:bg-accent-deep before:content-['']";
 ---
 
-<section class="section section--surface" id="como-trabalho">
-  <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">{approach.title}</p>
-      <h2>Do primeiro contato ao desfecho</h2>
-      <p>{approach.intro}</p>
+<section id="como-trabalho" class="bg-surface py-[var(--spacing-section)]">
+  <div class="mx-auto w-full max-w-[72rem] px-[clamp(1.25rem,0.5rem+3vw,2.5rem)]">
+    <div class="mb-16 max-w-[52ch]" data-reveal>
+      <p class={eyebrow}>{approach.title}</p>
+      <h2 class="mt-4 text-step-4">Do primeiro contato ao desfecho</h2>
+      <p class="mt-4 text-step-1 leading-[1.5] text-muted">{approach.intro}</p>
     </div>
 
-    <ol class="steps">
+    <ol class="grid gap-[clamp(1.25rem,3vw,2rem)] md:grid-cols-3 md:gap-[clamp(1.5rem,3vw,2.75rem)]">
       {
         approach.steps.map((step, i) => (
-          <li class="step" data-reveal style={`--reveal-delay: ${i * 100}ms`}>
-            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
-            <div class="step-body">
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+          <li
+            class="grid grid-cols-[auto_1fr] items-start gap-5 border-t-2 border-primary py-[clamp(1.5rem,2.5vw,2rem)] md:grid-cols-1 md:gap-3"
+            data-reveal
+            style={`--reveal-delay: ${i * 100}ms`}
+          >
+            <span class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] font-medium leading-[0.9] text-primary">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-step-1">{step.title}</h3>
+              <p class="mt-[0.6rem] max-w-[42ch] leading-[1.6] text-muted">{step.text}</p>
             </div>
           </li>
         ))
@@ -25,87 +33,3 @@ import { approach } from '../data/site';
     </ol>
   </div>
 </section>
-
-<style>
-  /* — primitivas usadas por este componente — */
-  .section {
-    padding-block: var(--section-y);
-  }
-  .section--surface {
-    background: var(--surface);
-  }
-  .container {
-    width: 100%;
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
-  }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-sans);
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--primary);
-  }
-  .eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    background: var(--accent-deep);
-  }
-  .section-head {
-    max-width: 52ch;
-    margin-bottom: var(--space-xl);
-  }
-  .section-head p {
-    margin-top: var(--space-sm);
-    color: var(--muted);
-    font-size: var(--step-1);
-    line-height: 1.5;
-  }
-
-  /* — estilo próprio do fluxo de trabalho — */
-  .steps {
-    display: grid;
-    gap: clamp(1.25rem, 3vw, 2rem);
-    counter-reset: step;
-  }
-  .step {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.25rem;
-    align-items: start;
-    padding: clamp(1.5rem, 2.5vw, 2rem) 0;
-    border-top: 2px solid var(--primary);
-  }
-  .step-num {
-    font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    font-weight: 500;
-    line-height: 0.9;
-    color: var(--primary);
-  }
-  .step-body h3 {
-    font-size: var(--step-1);
-  }
-  .step-body p {
-    margin-top: 0.6rem;
-    color: var(--muted);
-    line-height: 1.6;
-    max-width: 42ch;
-  }
-
-  @media (min-width: 820px) {
-    .steps {
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(1.5rem, 3vw, 2.75rem);
-    }
-    .step {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-  }
-</style>

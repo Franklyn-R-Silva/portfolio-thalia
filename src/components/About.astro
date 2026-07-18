@@ -1,25 +1,31 @@
 ---
 import { about, profile } from '../data/site';
+const eyebrow =
+  "inline-flex items-center gap-[0.6rem] font-sans text-2xs font-semibold tracking-[0.02em] text-primary before:h-px before:w-7 before:bg-accent-deep before:content-['']";
 ---
 
-<section class="section section--surface" id="sobre">
-  <div class="container about-grid">
-    <div class="about-intro" data-reveal>
-      <p class="eyebrow">{about.title}</p>
-      <h2 class="about-lead">{about.lead}</h2>
-      <div class="about-body">
+<section id="sobre" class="bg-surface py-[var(--spacing-section)]">
+  <div
+    class="mx-auto grid w-full max-w-[72rem] items-start gap-10 px-[clamp(1.25rem,0.5rem+3vw,2.5rem)] md:grid-cols-[1.4fr_0.9fr] md:gap-[clamp(2.5rem,5vw,4.5rem)]"
+  >
+    <div data-reveal>
+      <p class={eyebrow}>{about.title}</p>
+      <h2 class="mt-6 max-w-[20ch] text-step-3">{about.lead}</h2>
+      <div class="mt-10 grid max-w-[60ch] gap-[1.1rem] text-step-1 leading-[1.7] text-ink-soft">
         {about.paragraphs.map((p) => <p>{p}</p>)}
       </div>
-      <p class="about-signature">{profile.shortName}</p>
+      <p class="mt-10 font-serif text-[1.6rem] italic text-primary">{profile.shortName}</p>
     </div>
 
-    <aside class="about-values" data-reveal style="--reveal-delay: 120ms">
-      <ul>
+    <aside class="md:sticky md:top-[6.5rem]" data-reveal style="--reveal-delay: 120ms">
+      <ul class="grid border-t border-line-strong">
         {
           about.values.map((v) => (
-            <li>
-              <span class="value-label">{v.label}</span>
-              <span class="value-text">{v.text}</span>
+            <li class="grid gap-[0.35rem] border-b border-line py-[1.4rem]">
+              <span class="font-serif text-[1.5rem] font-medium text-ink before:mr-[0.6rem] before:inline-block before:h-[0.55rem] before:w-[0.55rem] before:rounded-full before:bg-accent before:align-middle before:content-['']">
+                {v.label}
+              </span>
+              <span class="leading-[1.55] text-muted">{v.text}</span>
             </li>
           ))
         }
@@ -27,104 +33,3 @@ import { about, profile } from '../data/site';
     </aside>
   </div>
 </section>
-
-<style>
-  /* — primitivas usadas por este componente — */
-  .section {
-    padding-block: var(--section-y);
-  }
-  .section--surface {
-    background: var(--surface);
-  }
-  .container {
-    width: 100%;
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
-  }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-sans);
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--primary);
-  }
-  .eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    background: var(--accent-deep);
-  }
-
-  /* — estilo próprio da seção Sobre — */
-  .about-grid {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4.5rem);
-    align-items: start;
-  }
-  .about-lead {
-    margin-top: var(--space-md);
-    font-size: var(--step-3);
-    max-width: 20ch;
-  }
-  .about-body {
-    margin-top: var(--space-lg);
-    display: grid;
-    gap: 1.1rem;
-    max-width: 60ch;
-    color: oklch(0.34 0.015 34);
-    font-size: var(--step-1);
-    line-height: 1.7;
-  }
-  .about-signature {
-    margin-top: var(--space-lg);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.6rem;
-    color: var(--primary);
-  }
-  .about-values {
-    position: sticky;
-    top: 6.5rem;
-  }
-  .about-values ul {
-    display: grid;
-    gap: 0;
-    border-top: 1px solid var(--line-strong);
-  }
-  .about-values li {
-    display: grid;
-    gap: 0.35rem;
-    padding-block: 1.4rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .value-label {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .value-label::before {
-    content: '';
-    display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
-    margin-right: 0.6rem;
-    border-radius: 50%;
-    background: var(--accent);
-    vertical-align: middle;
-  }
-  .value-text {
-    color: var(--muted);
-    line-height: 1.55;
-  }
-
-  @media (min-width: 860px) {
-    .about-grid {
-      grid-template-columns: 1.4fr 0.9fr;
-    }
-  }
-</style>
