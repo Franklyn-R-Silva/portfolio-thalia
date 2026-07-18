@@ -1,0 +1,16 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+// Site estático — deploy direto no Cloudflare Pages (pasta `dist`).
+// Ajuste `site` para o domínio final antes do build de produção
+// (usado para canonical URLs e Open Graph).
+export default defineConfig({
+  site: 'https://thaliamoura.adv.br',
+  compressHTML: true,
+  build: {
+    inlineStylesheets: 'auto',
+  },
+  devToolbar: {
+    enabled: false,
+  },
+});

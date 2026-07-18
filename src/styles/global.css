@@ -1,0 +1,203 @@
+/* ============================================================
+   Thalia Moura · Advocacia — FUNDAÇÃO
+   Apenas o que precisa ser global: tokens de design (OKLCH),
+   reset e estilos base de elementos. Toda a estilização de UI
+   vive no <style> scoped de cada componente.
+   ============================================================ */
+
+:root {
+  /* --- Cor (OKLCH) --- */
+  --bg: oklch(1 0 0);                    /* branco puro */
+  --surface: oklch(0.975 0.006 40);      /* seções/cards, off-white cálido */
+  --surface-2: oklch(0.955 0.009 40);    /* segundo nível */
+  --ink: oklch(0.23 0.014 34);           /* corpo — >7:1 sobre branco */
+  --muted: oklch(0.505 0.02 34);         /* texto secundário — >4.5:1 */
+  --line: oklch(0.9 0.008 40);           /* hairlines */
+  --line-strong: oklch(0.84 0.01 40);
+
+  --primary: oklch(0.4 0.135 30);        /* oxblood/vinho */
+  --primary-hover: oklch(0.34 0.13 30);
+  --primary-ink: oklch(0.98 0.008 40);   /* texto sobre primary */
+  --primary-soft: oklch(0.96 0.03 30);   /* fundo tênue da marca */
+
+  --accent: oklch(0.66 0.11 72);         /* latão/âmbar — uso pontual */
+  --accent-deep: oklch(0.52 0.1 72);
+
+  /* --- Tipografia --- */
+  --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.44rem);
+  --step-2: clamp(1.5rem, 1.36rem + 0.7vw, 2rem);
+  --step-3: clamp(1.95rem, 1.7rem + 1.25vw, 2.9rem);
+  --step-4: clamp(2.4rem, 1.95rem + 2.2vw, 4rem);
+  --step-5: clamp(2.9rem, 2.2rem + 3.4vw, 5rem);
+
+  /* --- Espaço --- */
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --section-y: clamp(4rem, 3rem + 6vw, 8rem);
+
+  --container: 72rem;
+  --container-narrow: 46rem;
+
+  /* --- Forma / profundidade --- */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px oklch(0.3 0.03 34 / 0.05), 0 2px 8px oklch(0.3 0.03 34 / 0.04);
+  --shadow-md: 0 12px 32px oklch(0.3 0.05 34 / 0.1);
+  --shadow-lg: 0 30px 70px oklch(0.28 0.06 34 / 0.16);
+
+  /* --- z-index semântico --- */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-overlay: 300;
+  --z-toast: 400;
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* out-quint */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);  /* out-expo */
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 640ms;
+}
+
+/* ------------------------------------------------------------ Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ------------------------------------------------------------ Tipografia base */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: var(--step-5);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--step-4);
+}
+
+h3 {
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------ Comportamento de reveal
+   Cross-cutting: acionado pelo IntersectionObserver global em Base.astro.
+   O conteúdo já é visível por padrão; isto só adiciona o refinamento. */
+[data-reveal] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity var(--dur-slow) var(--ease-out-soft),
+      transform var(--dur-slow) var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

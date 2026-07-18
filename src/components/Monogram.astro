@@ -1,0 +1,77 @@
+---
+// Logo da marca — monograma coeso "T+M" (path único, sem tipografia).
+// Um "portal" clássico (lintel + dois pilares + haste central) que lê
+// T e M ao mesmo tempo e evoca a fachada de um fórum. Extrusão 3D
+// (face clara, lateral escura, brilho) + assinatura em latão.
+// IDs de gradiente únicos por instância (múltiplos usos na página).
+interface Props {
+  size?: number;
+  title?: string;
+  class?: string;
+}
+const { size = 46, title = 'Thalia Moura — Advocacia', class: klass = '' } = Astro.props;
+const uid = 'mg' + Math.random().toString(36).slice(2, 8);
+const MARK = 'M18 17 H46 V43 H39.5 V23.5 H35.25 V37 H28.75 V23.5 H24.5 V43 H18 Z';
+---
+
+<span class:list={['monogram', klass]} role="img" aria-label={title}>
+  <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+    <defs>
+      <linearGradient id={`${uid}-tile`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#83272f"></stop>
+        <stop offset="0.55" stop-color="#5c1c22"></stop>
+        <stop offset="1" stop-color="#3d141a"></stop>
+      </linearGradient>
+      <linearGradient id={`${uid}-cream`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"></stop>
+        <stop offset="0.55" stop-color="#f4e8df"></stop>
+        <stop offset="1" stop-color="#e2cdbf"></stop>
+      </linearGradient>
+      <linearGradient id={`${uid}-brass`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e6c56f"></stop>
+        <stop offset="0.5" stop-color="#c9a24b"></stop>
+        <stop offset="1" stop-color="#a37c2d"></stop>
+      </linearGradient>
+      <radialGradient id={`${uid}-depth`} cx="0.5" cy="1" r="0.9">
+        <stop offset="0" stop-color="#000000" stop-opacity="0.28"></stop>
+        <stop offset="0.7" stop-color="#000000" stop-opacity="0"></stop>
+      </radialGradient>
+      <linearGradient id={`${uid}-sheen`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.2"></stop>
+        <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+
+    <rect x="3" y="3" width="58" height="58" rx="15" fill={`url(#${uid}-tile)`}></rect>
+    <rect x="3" y="3" width="58" height="58" rx="15" fill={`url(#${uid}-depth)`}></rect>
+    <rect x="3" y="3" width="58" height="58" rx="15" fill={`url(#${uid}-sheen)`}></rect>
+    <rect
+      x="3.6"
+      y="3.6"
+      width="56.8"
+      height="56.8"
+      rx="14.4"
+      fill="none"
+      stroke="#ffffff"
+      stroke-opacity="0.16"
+      stroke-width="1.1"></rect>
+
+    <g>
+      <path d={MARK} fill="#37121a" transform="translate(1.3 1.5)"></path>
+      <path d={MARK} fill="#ffffff" fill-opacity="0.22" transform="translate(-0.8 -0.9)"></path>
+      <path d={MARK} fill={`url(#${uid}-cream)`}></path>
+    </g>
+
+    <rect x="23" y="47.5" width="18" height="2.4" rx="1.2" fill={`url(#${uid}-brass)`}></rect>
+  </svg>
+</span>
+
+<style>
+  .monogram {
+    display: inline-flex;
+    line-height: 0;
+  }
+  .monogram svg {
+    filter: drop-shadow(0 4px 10px oklch(0.28 0.06 34 / 0.28));
+  }
+</style>

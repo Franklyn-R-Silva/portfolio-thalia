@@ -1,0 +1,21 @@
+{
+  "name": "thalia-moura-advocacia",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional de Thalia Mirelly Moura de Oliveira — Advocacia em Direito Civil e do Consumidor.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "astro build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "astro": "^5.6.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.12.0"
+  }
+}

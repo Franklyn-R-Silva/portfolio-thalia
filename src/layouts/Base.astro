@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+import { site, profile, contact, practiceAreas } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og-image.png', site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Attorney',
+  name: profile.name,
+  description: site.description,
+  url: site.url,
+  areaServed: `${profile.city}, ${profile.state}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: profile.city,
+    addressRegion: profile.stateAbbr,
+    addressCountry: 'BR',
+  },
+  telephone: `+${contact.whatsappDigits}`,
+  knowsLanguage: 'pt-BR',
+  makesOffer: practiceAreas.areas.map((a) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: a.name },
+  })),
+};
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta name="theme-color" content="#6a1f26" />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.shortName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <style>
+      /* estilo próprio deste layout */
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -3rem;
+        z-index: var(--z-toast);
+        padding: 0.65rem 1rem;
+        background: var(--primary);
+        color: var(--primary-ink);
+        border-radius: var(--radius-sm);
+        transition: top var(--dur-fast) var(--ease-out);
+      }
+      .skip-link:focus {
+        top: 1rem;
+      }
+    </style>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+
+    <script>
+      // Revela seções ao entrar na viewport. O conteúdo já é visível por
+      // padrão (CSS); isto apenas adiciona o refinamento quando permitido.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll('[data-reveal]');
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>
