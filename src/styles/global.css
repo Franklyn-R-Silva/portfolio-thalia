@@ -1,30 +1,32 @@
 @import 'tailwindcss';
 
 /* ============================================================
-   Thalia Moura · Advocacia — tema Tailwind v4
-   Tokens da marca (oxblood, OKLCH) expostos como utilities.
+   Thalia Mirelly · Advocacia — tema Tailwind v4
+   Identidade "azul sombrio": azul-meia-noite + acento ocre quente,
+   papel frio, tinta azulada. Assinatura cursiva como logotipo.
    ============================================================ */
 @theme {
   /* --- Cores (viram bg-*, text-*, border-*) --- */
-  --color-bg: oklch(1 0 0);
-  --color-surface: oklch(0.975 0.006 40);
-  --color-surface-2: oklch(0.955 0.009 40);
-  --color-ink: oklch(0.23 0.014 34);
-  --color-ink-soft: oklch(0.34 0.015 34);
-  --color-muted: oklch(0.505 0.02 34);
-  --color-line: oklch(0.9 0.008 40);
-  --color-line-strong: oklch(0.84 0.01 40);
-  --color-primary: oklch(0.4 0.135 30);
-  --color-primary-hover: oklch(0.34 0.13 30);
-  --color-primary-ink: oklch(0.98 0.008 40);
-  --color-primary-soft: oklch(0.96 0.03 30);
-  --color-accent: oklch(0.66 0.11 72);
-  --color-accent-deep: oklch(0.52 0.1 72);
-  --color-footer: oklch(0.19 0.014 34);
+  --color-bg: oklch(0.99 0.004 255);
+  --color-surface: oklch(0.972 0.006 255);
+  --color-surface-2: oklch(0.95 0.009 255);
+  --color-ink: oklch(0.25 0.022 258);
+  --color-ink-soft: oklch(0.37 0.024 258);
+  --color-muted: oklch(0.45 0.026 258);
+  --color-line: oklch(0.9 0.009 255);
+  --color-line-strong: oklch(0.83 0.014 255);
+  --color-primary: oklch(0.4 0.08 255);
+  --color-primary-hover: oklch(0.34 0.078 255);
+  --color-primary-ink: oklch(0.98 0.008 255);
+  --color-primary-soft: oklch(0.94 0.028 255);
+  --color-accent: oklch(0.72 0.12 68);
+  --color-accent-deep: oklch(0.46 0.1 58);
+  --color-footer: oklch(0.22 0.03 260);
 
-  /* --- Fontes (viram font-serif / font-sans) --- */
-  --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* --- Fontes (viram font-serif / font-sans / font-script) --- */
+  --font-serif: 'Libre Caslon Text', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Pinyon Script', 'Segoe Script', 'Apple Chancery', cursive;
 
   /* --- Tipografia fluida (viram text-*) --- */
   --text-2xs: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
@@ -41,9 +43,9 @@
   --radius-panel: 20px;
 
   /* --- Sombras (viram shadow-*) --- */
-  --shadow-soft: 0 1px 2px oklch(0.3 0.03 34 / 0.05), 0 2px 8px oklch(0.3 0.03 34 / 0.04);
-  --shadow-float: 0 12px 32px oklch(0.3 0.05 34 / 0.1);
-  --shadow-lift: 0 30px 70px oklch(0.28 0.06 34 / 0.16);
+  --shadow-soft: 0 1px 2px oklch(0.25 0.03 258 / 0.05), 0 2px 8px oklch(0.25 0.03 258 / 0.06);
+  --shadow-float: 0 12px 32px oklch(0.27 0.05 258 / 0.13);
+  --shadow-lift: 0 30px 70px oklch(0.24 0.05 258 / 0.2);
 
   /* --- Easing (viram ease-*) --- */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -83,9 +85,9 @@
   h3,
   h4 {
     font-family: var(--font-serif);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
     color: var(--color-ink);
   }
 

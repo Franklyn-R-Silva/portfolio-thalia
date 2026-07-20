@@ -1,5 +1,4 @@
 ---
-import Monogram from './Monogram.astro';
 import { profile, nav, contact, hero } from '../data/site';
 const waLink = contact.whatsappLink();
 
@@ -14,12 +13,9 @@ const btn =
   <div
     class="mx-auto flex h-[4.75rem] w-full max-w-[72rem] items-center justify-between gap-4 px-[clamp(1.25rem,0.5rem+3vw,2.5rem)] sm:gap-6"
   >
-    <a href="#top" class="inline-flex items-center gap-[0.7rem] text-primary" aria-label={`${profile.shortName} — início`}>
-      <Monogram size={40} />
-      <span class="flex flex-col leading-[1.15]">
-        <strong class="font-serif text-[1.02rem] font-semibold tracking-[-0.01em] text-ink">{profile.shortName}</strong>
-        <span class="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-muted">{profile.role} · {profile.stateAbbr}</span>
-      </span>
+    <a href="#top" class="inline-flex flex-col leading-none" aria-label={`${profile.shortName} — início`}>
+      <span class="font-script text-[1.9rem] leading-[0.8] text-primary">{profile.shortName}</span>
+      <span class="mt-[0.25rem] text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-muted">Advocacia · {profile.stateAbbr}</span>
     </a>
 
     <nav class="nav-desktop hidden items-center gap-[clamp(1rem,2.5vw,2.25rem)] lg:flex" aria-label="Navegação principal">

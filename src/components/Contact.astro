@@ -3,12 +3,14 @@ import { contactSection, contact, practiceAreas } from '../data/site';
 const waLink = contact.whatsappLink();
 
 const eyebrowLight =
-  "inline-flex items-center gap-[0.6rem] font-sans text-2xs font-semibold tracking-[0.02em] text-[oklch(0.85_0.05_72)] before:h-px before:w-7 before:bg-accent before:content-['']";
+  "inline-flex items-baseline gap-[0.45rem] font-serif text-[1rem] tracking-[0.01em] text-[oklch(0.9_0.02_92)] before:content-['§'] before:text-[1.15em] before:text-[oklch(0.82_0.1_70)]";
 const btnOnDark =
   'inline-flex items-center justify-center gap-[0.55rem] rounded-btn bg-primary-ink px-6 py-[0.85rem] text-step-0 font-semibold leading-none text-primary transition-[transform,background-color,box-shadow] duration-150 ease-out-quint hover:-translate-y-0.5 hover:bg-bg hover:shadow-float active:translate-y-0 [&>svg]:h-[1.15em] [&>svg]:w-[1.15em]';
-const label = 'text-[0.85rem] font-semibold text-[oklch(0.9_0.02_40)]';
+const btnForm =
+  'inline-flex items-center justify-center gap-[0.55rem] rounded-btn bg-primary px-6 py-[0.85rem] text-step-0 font-semibold leading-none text-primary-ink transition-[transform,background-color,box-shadow] duration-150 ease-out-quint hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-float active:translate-y-0';
+const label = 'text-[0.85rem] font-semibold text-ink-soft';
 const field =
-  'w-full rounded-btn border border-transparent bg-bg px-[0.95rem] py-[0.8rem] text-ink transition-shadow duration-150 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--color-accent)]';
+  'w-full rounded-btn border border-line-strong bg-bg px-[0.95rem] py-[0.8rem] text-ink transition-[box-shadow,border-color] duration-150 focus-visible:outline-none focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_var(--color-primary-soft)]';
 ---
 
 <section id="contato" class="contact relative overflow-clip bg-primary py-[var(--spacing-section)] text-primary-ink">
@@ -40,7 +42,7 @@ const field =
     </div>
 
     <form
-      class="grid gap-[1.1rem] rounded-panel border border-[oklch(1_0_0/0.16)] bg-[oklch(1_0_0/0.06)] p-[clamp(1.5rem,3vw,2.25rem)] backdrop-blur-[4px]"
+      class="grid gap-[1.1rem] rounded-panel border border-line bg-surface p-[clamp(1.5rem,3vw,2.25rem)] shadow-lift"
       data-wa-form
       data-reveal
       style="--reveal-delay: 120ms"
@@ -61,8 +63,8 @@ const field =
         <textarea class={`${field} min-h-24 resize-y`} id="cf-message" name="message" rows="4" required
           placeholder="Conte resumidamente o que está acontecendo."></textarea>
       </div>
-      <button class={`${btnOnDark} mt-1 w-full`} type="submit">Enviar pelo WhatsApp</button>
-      <p class="text-center text-[0.82rem] leading-[1.5] text-[oklch(0.86_0.02_40)]">{contactSection.formNote}</p>
+      <button class={`${btnForm} mt-1 w-full`} type="submit">Enviar pelo WhatsApp</button>
+      <p class="text-center text-[0.82rem] leading-[1.5] text-muted">{contactSection.formNote}</p>
     </form>
   </div>
 </section>
@@ -72,7 +74,7 @@ const field =
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(70% 60% at 100% 0%, oklch(0.5 0.13 30), transparent 60%);
+    background: radial-gradient(70% 60% at 100% 0%, oklch(0.5 0.08 258), transparent 60%);
     pointer-events: none;
   }
 </style>

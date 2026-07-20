@@ -1,5 +1,4 @@
 ---
-import Monogram from './Monogram.astro';
 import { profile, nav, legalNotice, contact } from '../data/site';
 const year = new Date().getFullYear();
 const linkCls = 'w-fit text-[oklch(0.85_0.01_40)] transition-colors duration-150 hover:text-[oklch(0.97_0.01_40)]';
@@ -8,12 +7,9 @@ const linkCls = 'w-fit text-[oklch(0.85_0.01_40)] transition-colors duration-150
 <footer class="bg-footer pt-24 text-[oklch(0.86_0.01_40)]">
   <div class="mx-auto grid w-full max-w-[72rem] gap-12 px-[clamp(1.25rem,0.5rem+3vw,2.5rem)] pb-16 md:grid-cols-[1.6fr_1fr_1.2fr] md:gap-16">
     <div>
-      <a href="#top" class="inline-flex items-center gap-[0.7rem]" aria-label={`${profile.shortName} — início`}>
-        <Monogram size={40} />
-        <span>
-          <strong class="block font-serif text-[1.1rem] text-[oklch(0.97_0.01_40)]">{profile.shortName}</strong>
-          <span class="text-[0.75rem] tracking-[0.04em] text-[oklch(0.72_0.02_40)]">{profile.role} · {profile.oab}</span>
-        </span>
+      <a href="#top" class="inline-flex flex-col leading-none" aria-label={`${profile.shortName} — início`}>
+        <span class="font-script text-[2.3rem] leading-[0.8] text-[oklch(0.94_0.02_255)]">{profile.shortName}</span>
+        <span class="mt-[0.3rem] text-[0.75rem] tracking-[0.05em] text-[oklch(0.72_0.02_255)]">{profile.role} · {profile.oab}</span>
       </a>
       <p class="mt-6 max-w-[34ch] leading-relaxed text-[oklch(0.78_0.015_40)]">{profile.tagline}</p>
     </div>

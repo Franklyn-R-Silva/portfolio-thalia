@@ -11,17 +11,17 @@
 const whatsappDigits = '5582996984433'; // 55 (BR) + 82 (AL) + número
 
 export const site = {
-  domain: 'thaliamoura.adv.br', // TODO: confirmar domínio registrado
-  url: 'https://thaliamoura.adv.br',
+  domain: 'thaliamirelly.adv.br', // TODO: confirmar domínio registrado
+  url: 'https://thaliamirelly.adv.br',
   lang: 'pt-BR',
-  title: 'Thalia Mirelly Moura · Advocacia',
+  title: 'Thalia Mirelly · Advocacia',
   description:
-    'Thalia Mirelly Moura de Oliveira — advocacia dedicada a Direito Civil e do Consumidor em Arapiraca (AL). Atendimento próximo, linguagem clara e acompanhamento de cada etapa.',
+    'Thalia Mirelly — advocacia dedicada a Direito Civil e do Consumidor em Arapiraca (AL). Atendimento próximo, linguagem clara e acompanhamento de cada etapa.',
 } as const;
 
 export const profile = {
-  name: 'Thalia Mirelly Moura de Oliveira',
-  shortName: 'Thalia Mirelly Moura',
+  name: 'Thalia Mirelly de Oliveira',
+  shortName: 'Thalia Mirelly',
   initials: 'TM',
   role: 'Advogada',
   oab: 'OAB/AL 000.000', // TODO: substituir pela inscrição real

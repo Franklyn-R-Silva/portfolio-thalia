@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Site institucional de Thalia Mirelly Moura de Oliveira — Advocacia em Direito Civil e do Consumidor.",
+  "description": "Site institucional de Thalia Mirelly — Advocacia em Direito Civil e do Consumidor.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

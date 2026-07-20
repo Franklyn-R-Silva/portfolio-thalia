@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // Ajuste `site` para o domínio final antes do build de produção
 // (usado para canonical URLs e Open Graph).
 export default defineConfig({
-  site: 'https://thaliamoura.adv.br',
+  site: 'https://thaliamirelly.adv.br',
   compressHTML: true,
   build: {
     inlineStylesheets: 'auto',

@@ -1,0 +1,371 @@
+{
+  "nodes": [
+    {
+      "id": "readme_thalia_mirelly_advocacia_site",
+      "label": "Thalia Mirelly Advocacia (Institutional Site)",
+      "file_type": "document",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_thalia_mirelly",
+      "label": "Thalia Mirelly (Attorney)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_direito_civil_e_do_consumidor",
+      "label": "Direito Civil e do Consumidor (Practice Area)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_astro",
+      "label": "Astro (Static Site Framework)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_cloudflare_pages",
+      "label": "Cloudflare Pages (Deploy Target)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_forest_ink_oklch_palette",
+      "label": "Forest Ink OKLCH Palette (Visual Identity)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_typography_libre_caslon_hanken_grotesk",
+      "label": "Typography: Libre Caslon Text + Hanken Grotesk",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_site_data_ts",
+      "label": "src/data/site.ts (Single Source of Content)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_oab_provimento_205_2021_compliance",
+      "label": "OAB Provimento 205/2021 Compliance",
+      "file_type": "rationale",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_monogram_fallback",
+      "label": "Monogram Fallback (When Photo Absent)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_readme_image_assets",
+      "label": "Site Image Assets Guide",
+      "file_type": "document",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_readme_thalia_jpg",
+      "label": "thalia.jpg (Profile Photo Placeholder, 4:5 Portrait)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_readme_og_image_png",
+      "label": "og-image.png (Social Share Image, 1200x630)",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_favicon_tm_monogram",
+      "label": "Favicon: Evergreen TM Monogram Brand Mark",
+      "file_type": "image",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\favicon.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_thalia_portrait",
+      "label": "Thalia Attorney Portrait (B&W Studio Photo)",
+      "file_type": "image",
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\thalia.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "readme_thalia_mirelly_advocacia_site",
+      "target": "readme_thalia_mirelly",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_thalia_mirelly",
+      "target": "readme_direito_civil_e_do_consumidor",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_thalia_mirelly_advocacia_site",
+      "target": "readme_astro",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_thalia_mirelly_advocacia_site",
+      "target": "readme_cloudflare_pages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_thalia_mirelly_advocacia_site",
+      "target": "readme_forest_ink_oklch_palette",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_thalia_mirelly_advocacia_site",
+      "target": "readme_typography_libre_caslon_hanken_grotesk",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_thalia_mirelly_advocacia_site",
+      "target": "readme_site_data_ts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_oab_provimento_205_2021_compliance",
+      "target": "readme_thalia_mirelly_advocacia_site",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_monogram_fallback",
+      "target": "public_images_readme_thalia_jpg",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_images_readme_image_assets",
+      "target": "public_images_readme_thalia_jpg",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_images_readme_image_assets",
+      "target": "public_images_readme_og_image_png",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_images_thalia_portrait",
+      "target": "public_images_readme_thalia_jpg",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\thalia.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_images_thalia_portrait",
+      "target": "readme_thalia_mirelly",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\thalia.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_favicon_tm_monogram",
+      "target": "readme_monogram_fallback",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\favicon.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_favicon_tm_monogram",
+      "target": "readme_forest_ink_oklch_palette",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\favicon.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_favicon_tm_monogram",
+      "target": "readme_thalia_mirelly",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\favicon.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_favicon_tm_monogram",
+      "target": "public_images_thalia_portrait",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\favicon.svg",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "brand_visual_identity_system",
+      "label": "Brand Visual Identity System",
+      "nodes": [
+        "readme_forest_ink_oklch_palette",
+        "readme_typography_libre_caslon_hanken_grotesk",
+        "public_favicon_tm_monogram"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\README.md"
+    },
+    {
+      "id": "hero_image_fallback_flow",
+      "label": "Hero Image and Monogram Fallback Flow",
+      "nodes": [
+        "public_images_readme_thalia_jpg",
+        "public_images_thalia_portrait",
+        "readme_monogram_fallback"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Users\\FranklynRoberto\\Desktop\\Projetos Coagro\\Franklyn-github-md\\thalia-moura-advocacia\\public\\images\\README.md"
+    }
+  ],
+  "input_tokens": 4200,
+  "output_tokens": 3100
+}

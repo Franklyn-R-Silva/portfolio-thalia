@@ -1,11 +1,11 @@
-# Thalia Moura · Advocacia
+# Thalia Mirelly · Advocacia
 
-Site institucional (one-page) de **Thalia Mirelly Moura de Oliveira** —
+Site institucional (one-page) de **Thalia Mirelly** —
 advocacia em **Direito Civil e do Consumidor**, Arapiraca (AL).
 
 Construído em **Astro** (saída estática), com identidade visual própria
-(paleta *oxblood* em OKLCH, tipografia Fraunces + Inter) e pronto para
-**Cloudflare Pages**.
+(paleta verde *forest ink* em OKLCH, tipografia Libre Caslon Text + Hanken
+Grotesk) e pronto para **Cloudflare Pages**.
 
 ---
 
@@ -47,7 +47,7 @@ Requer Node 18+ (testado em Node 22).
 
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name=thalia-moura
+npx wrangler pages deploy dist --project-name=thalia-mirelly
 ```
 
 (É necessário `npx wrangler login` na primeira vez.)

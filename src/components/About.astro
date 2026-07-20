@@ -1,7 +1,7 @@
 ---
 import { about, profile } from '../data/site';
 const eyebrow =
-  "inline-flex items-center gap-[0.6rem] font-sans text-2xs font-semibold tracking-[0.02em] text-primary before:h-px before:w-7 before:bg-accent-deep before:content-['']";
+  "inline-flex items-baseline gap-[0.45rem] font-serif text-[1rem] tracking-[0.01em] text-ink-soft before:content-['§'] before:text-[1.15em] before:font-normal before:text-accent-deep";
 ---
 
 <section id="sobre" class="bg-surface py-[var(--spacing-section)]">
@@ -14,7 +14,7 @@ const eyebrow =
       <div class="mt-10 grid max-w-[60ch] gap-[1.1rem] text-step-1 leading-[1.7] text-ink-soft">
         {about.paragraphs.map((p) => <p>{p}</p>)}
       </div>
-      <p class="mt-10 font-serif text-[1.6rem] italic text-primary">{profile.shortName}</p>
+      <p class="mt-10 font-script text-[2.6rem] leading-none text-primary">{profile.shortName}</p>
     </div>
 
     <aside class="md:sticky md:top-[6.5rem]" data-reveal style="--reveal-delay: 120ms">
