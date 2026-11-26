@@ -1,0 +1,37 @@
+---
+import { timeline } from '../data/site';
+import Article from './Article.astro';
+
+const { formation } = timeline;
+---
+
+<section id="trajetoria" data-part="trajetoria" class="formation" aria-labelledby="trajetoria-titulo">
+  <h2 id="trajetoria-titulo" class="law-title">{timeline.title}</h2>
+  <h3 class="law-section">{formation.heading}</h3>
+
+  {
+    formation.items.map((item) => (
+      <Article id={item.id}>
+        <Fragment slot="caput">
+          <strong>{item.title}</strong>, {item.id === 'inscricao' ? <mark data-tab="green">{item.org}</mark> : item.org}{item.period && <span class="period"> ({item.period})</span>}.
+        </Fragment>
+      </Article>
+    ))
+  }
+
+  <div class="art">
+    <p><span class="art-n">Parágrafo único.</span> {formation.coursesLead}</p>
+    <ol class="alineas">
+      {formation.courses.map((c) => <li>{c}</li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .formation {
+    margin-top: 3.5rem;
+  }
+  .period {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+</style>

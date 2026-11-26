@@ -1,22 +1,18 @@
 # Imagens
 
-Coloque aqui os arquivos de imagem do site.
+## Retrato
 
-## `thalia.jpg` — foto de perfil (recomendado)
+- `thalia-768.webp` (768 × 1344) e `thalia-480.webp` (480 × 840): o retrato
+  P&B de estúdio usado no site, em WebP, nas duas larguras do `srcset`.
+- Original: `src/assets/thalia.png` (768 × 1344, PNG). Ele não é publicado
+  como está; serve de fonte para os WebP e para a og-image.
 
-- Usada no destaque (Hero). **Enquanto o arquivo não existir, aparece um
-  monograma "TM" elegante no lugar** — o site não quebra.
-- Formato: **retrato**, proporção **4:5** (ex.: `720 × 900 px` ou maior).
-- Enquadramento do rosto/busto, boa luz, fundo neutro.
-- Pode ser `.jpg` ou `.webp` (se usar `.webp`, ajuste o `src` em
-  `src/components/Hero.astro`).
+Para trocar a foto, substitua o original e gere de novo os dois WebP na
+mesma proporção (por exemplo, com `cwebp -q 80 -resize 480 0 …`). Depois
+rode `npm run curriculo` para atualizar a og-image.
 
-## `og-image.png` — imagem de compartilhamento (opcional, recomendado)
+## Imagem de compartilhamento
 
-- Aparece ao compartilhar o link no WhatsApp, Instagram, etc.
-- Tamanho: **1200 × 630 px** (`.png` ou `.jpg`).
-- Sugestão: nome + "Advocacia · Direito Civil e do Consumidor" sobre o
-  fundo oxblood da marca.
-
-> Dica de bancos gratuitos (licença livre): Unsplash, Pexels. Pesquise por
-> termos como "advogada", "escritório advocacia", "biblioteca jurídica".
+A og-image não fica nesta pasta: `public/og-image.png` (1200 × 630) é gerada
+por `npm run curriculo` a partir de `scripts/og.html`, que usa o retrato
+original. Para mudar a arte, edite `scripts/og.html` e rode o script.

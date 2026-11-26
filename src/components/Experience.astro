@@ -1,0 +1,54 @@
+---
+import { timeline, refs } from '../data/site';
+import Article from './Article.astro';
+
+const { experience, skills } = timeline;
+---
+
+<section data-part="trajetoria" aria-labelledby="experiencia-titulo">
+  <h3 id="experiencia-titulo" class="law-section first">{experience.heading}</h3>
+
+  {
+    experience.items.map((item) => (
+      <Article id={item.id} text={item.detail} highlight={'highlight' in item ? item.highlight : undefined} tab="green">
+        <Fragment slot="caput">
+          <strong>{item.title}</strong>, {item.org} <span class="period">({item.period})</span>.{' '}
+        </Fragment>
+      </Article>
+    ))
+  }
+</section>
+
+<section data-part="trajetoria" aria-labelledby="competencias-titulo">
+  <h3 id="competencias-titulo" class="law-section">{skills.heading}</h3>
+  <ol class="incisos skills">
+    {
+      skills.items.map((s, i) => (
+        <li>
+          {s.label}{s.refs.length > 0 && <span class="note-inline"> (v. <a href={`#art-${s.refs[0]}`}>{refs(s.refs)}</a>)</span>}{i === skills.items.length - 1 ? '.' : ';'}
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .first {
+    margin-top: 0;
+  }
+  .period {
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+  }
+  .note-inline {
+    font-size: var(--text-note);
+    font-style: italic;
+    color: var(--color-muted);
+  }
+  .note-inline a {
+    color: inherit;
+  }
+  .note-inline a:hover {
+    color: var(--color-ink);
+  }
+</style>

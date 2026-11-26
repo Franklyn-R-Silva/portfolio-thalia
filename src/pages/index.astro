@@ -1,24 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
+import Tabs from '../components/Tabs.astro';
+import Spread from '../components/Spread.astro';
+import Frontispiece from '../components/Frontispiece.astro';
+import TitlePage from '../components/TitlePage.astro';
 import About from '../components/About.astro';
 import PracticeAreas from '../components/PracticeAreas.astro';
 import Approach from '../components/Approach.astro';
-import Timeline from '../components/Timeline.astro';
+import Formation from '../components/Formation.astro';
+import Experience from '../components/Experience.astro';
 import Contact from '../components/Contact.astro';
+import ContactForm from '../components/ContactForm.astro';
 import Footer from '../components/Footer.astro';
+import { profile } from '../data/site';
 ---
 
 <Base>
-  <Header />
-  <main id="conteudo">
-    <Hero />
-    <About />
-    <PracticeAreas />
-    <Approach />
-    <Timeline />
-    <Contact />
+  <Tabs />
+  <main id="conteudo" class="book">
+    <Spread opening>
+      <Frontispiece slot="left" />
+      <TitlePage slot="right" />
+    </Spread>
+
+    <Spread heads={[profile.name, 'Das áreas de atuação']} folios={[1, 2]}>
+      <About slot="left" />
+      <PracticeAreas slot="right" />
+    </Spread>
+
+    <Spread heads={[profile.name, 'Da trajetória']} folios={[3, 4]}>
+      <Fragment slot="left">
+        <Approach />
+        <Formation />
+      </Fragment>
+      <Experience slot="right" />
+    </Spread>
+
+    <Spread heads={[profile.name, 'Do contato']} folios={[5, 6]}>
+      <Contact slot="left" />
+      <ContactForm slot="right" />
+    </Spread>
   </main>
   <Footer />
 </Base>
+
+<style>
+  .book {
+    width: min(100% - var(--spacing-cover) * 2, 76rem);
+    margin: var(--spacing-cover) auto 0;
+  }
+</style>

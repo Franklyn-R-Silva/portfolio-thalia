@@ -1,16 +1,17 @@
 {
-  "name": "thalia-moura-advocacia",
+  "name": "thalia-mirelly-advocacia",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Site institucional de Thalia Mirelly — Advocacia em Direito Civil e do Consumidor.",
+  "description": "Site de advocacia e portfólio de Thalia Mirelly de Oliveira, advogada (OAB/AL 24.257) em Arapiraca (AL): Direito Civil e do Consumidor, trajetória e currículo em PDF.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && wrangler pages deploy dist"
+    "deploy": "astro build && wrangler pages deploy dist",
+    "curriculo": "node scripts/gerar-curriculo.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

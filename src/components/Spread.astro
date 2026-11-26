@@ -1,0 +1,134 @@
+---
+// Uma abertura do livro: duas páginas numa só dobra (no celular, empilhadas).
+interface Props {
+  /** Cabeço corrido de cada página; omitido nas páginas de abertura. */
+  heads?: [string, string];
+  /** Número das páginas (fólios). */
+  folios?: [number, number];
+  /** Frontispício + folha de rosto: no celular viram uma página só. */
+  opening?: boolean;
+}
+const { heads, folios, opening = false } = Astro.props;
+---
+
+<div class:list={['spread', { opening }]}>
+  <div class="page verso">
+    {heads && <p class="head" aria-hidden="true">{heads[0]}</p>}
+    <div class="body"><slot name="left" /></div>
+    {folios && <p class="folio" aria-hidden="true">{folios[0]}</p>}
+  </div>
+  <div class="page recto">
+    {heads && <p class="head" aria-hidden="true">{heads[1]}</p>}
+    <div class="body"><slot name="right" /></div>
+    {folios && <p class="folio" aria-hidden="true">{folios[1]}</p>}
+  </div>
+</div>
+
+<style>
+  .spread {
+    position: relative;
+    display: grid;
+    background: var(--color-paper);
+    /* espessura do bloco de páginas na borda de corte + sombra no tecido */
+    box-shadow:
+      1px 0 0 var(--color-paper-edge),
+      2px 0 0 var(--color-paper),
+      3px 0 0 var(--color-paper-edge),
+      4px 0 0 var(--color-paper),
+      5px 0 0 var(--color-paper-edge),
+      -1px 0 0 var(--color-paper-edge),
+      -2px 0 0 var(--color-paper),
+      -3px 0 0 var(--color-paper-edge),
+      0 22px 44px -18px oklch(0.12 0.06 22 / 0.7);
+  }
+  .spread + :global(.spread) {
+    margin-top: calc(var(--spacing-cover) * 2.5);
+  }
+
+  .page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* espaço à direita para as abas fixas no celular */
+    padding: var(--spacing-page) calc(var(--spacing-tab) + 0.75rem) var(--spacing-page) var(--spacing-page);
+  }
+  .body {
+    flex: 1;
+  }
+  .head,
+  .folio {
+    font: 500 var(--text-label) / 1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .head {
+    padding-bottom: 0.9rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .folio {
+    margin-top: 2.5rem;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  /* No celular as páginas empilham; a dobra vira uma quebra de página. */
+  .page + .page {
+    border-top: 1px dashed var(--color-rule);
+  }
+  .opening .page + .page {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .opening .verso {
+    padding-bottom: 1.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .spread {
+      grid-template-columns: 1fr 1fr;
+    }
+    .page {
+      padding: var(--spacing-page);
+    }
+    .page + .page,
+    .opening .page + .page {
+      border-top: 0;
+      padding-top: var(--spacing-page);
+    }
+    .opening .verso {
+      padding-bottom: var(--spacing-page);
+    }
+    .recto {
+      padding-right: calc(var(--spacing-page) + 0.5rem);
+    }
+    .verso .folio {
+      text-align: left;
+    }
+    .recto .folio {
+      text-align: right;
+    }
+    /* a dobra: sombra da lombada no meio da abertura */
+    .spread::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: calc(50% - 2.5rem);
+      width: 5rem;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        oklch(0.3 0.02 250 / 0.06) 38%,
+        oklch(0.3 0.02 250 / 0.16) 49.5%,
+        oklch(0.3 0.02 250 / 0.06) 61%,
+        transparent
+      );
+    }
+    .opening {
+      min-height: min(calc(100svh - var(--spacing-cover) * 2), 60rem);
+    }
+  }
+</style>

@@ -1,96 +1,67 @@
 ---
-import { contactSection, contact, practiceAreas } from '../data/site';
-const waLink = contact.whatsappLink();
+import { contactSection, contact, profile } from '../data/site';
+import Article from './Article.astro';
+import Icon from './Icon.astro';
 
-const eyebrowLight =
-  "inline-flex items-baseline gap-[0.45rem] font-serif text-[1rem] tracking-[0.01em] text-[oklch(0.9_0.02_92)] before:content-['§'] before:text-[1.15em] before:text-[oklch(0.82_0.1_70)]";
-const btnOnDark =
-  'inline-flex items-center justify-center gap-[0.55rem] rounded-btn bg-primary-ink px-6 py-[0.85rem] text-step-0 font-semibold leading-none text-primary transition-[transform,background-color,box-shadow] duration-150 ease-out-quint hover:-translate-y-0.5 hover:bg-bg hover:shadow-float active:translate-y-0 [&>svg]:h-[1.15em] [&>svg]:w-[1.15em]';
-const btnForm =
-  'inline-flex items-center justify-center gap-[0.55rem] rounded-btn bg-primary px-6 py-[0.85rem] text-step-0 font-semibold leading-none text-primary-ink transition-[transform,background-color,box-shadow] duration-150 ease-out-quint hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-float active:translate-y-0';
-const label = 'text-[0.85rem] font-semibold text-ink-soft';
-const field =
-  'w-full rounded-btn border border-line-strong bg-bg px-[0.95rem] py-[0.8rem] text-ink transition-[box-shadow,border-color] duration-150 focus-visible:outline-none focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_var(--color-primary-soft)]';
+const channels = [
+  { label: 'WhatsApp', value: contact.whatsappDisplay, href: contact.whatsappLink(), icon: 'whatsapp', external: true },
+  contact.email && { label: 'E-mail', value: contact.email, href: `mailto:${contact.email}`, icon: 'mail', external: false },
+  contact.linkedin && { label: 'LinkedIn', value: 'perfil profissional', href: contact.linkedin, icon: 'linkedin', external: true },
+  { label: 'Currículo', value: 'PDF para download', href: contact.cvPath, icon: 'download', external: false, download: true },
+].filter(Boolean) as {
+  label: string;
+  value: string;
+  href: string;
+  icon: 'whatsapp' | 'mail' | 'linkedin' | 'download';
+  external: boolean;
+  download?: boolean;
+}[];
 ---
 
-<section id="contato" class="contact relative overflow-clip bg-primary py-[var(--spacing-section)] text-primary-ink">
-  <div class="relative z-10 mx-auto grid w-full max-w-[72rem] items-start gap-10 px-[clamp(1.25rem,0.5rem+3vw,2.5rem)] md:grid-cols-2 md:gap-16">
-    <div data-reveal>
-      <p class={eyebrowLight}>Contato</p>
-      <h2 class="mt-6 max-w-[16ch] text-step-4 text-primary-ink">{contactSection.title}</h2>
-      <p class="mt-6 max-w-[46ch] text-step-1 leading-[1.6] text-[oklch(0.9_0.02_40)]">{contactSection.intro}</p>
+<section id="contato" data-part="contato" aria-labelledby="contato-titulo">
+  <h2 id="contato-titulo" class="law-title">{contactSection.title}</h2>
 
-      <a class={`${btnOnDark} mt-10`} href={waLink} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-          ><path
-            d="M12.04 2.5c-5.24 0-9.5 4.24-9.5 9.47 0 1.67.44 3.3 1.28 4.74L2.5 21.5l4.94-1.29a9.5 9.5 0 0 0 4.6 1.17h.01c5.23 0 9.49-4.24 9.49-9.47a9.4 9.4 0 0 0-2.78-6.7 9.43 9.43 0 0 0-6.72-2.71Zm5.56 13.4c-.24.66-1.39 1.26-1.9 1.3-.49.05-.94.24-3.17-.66-2.68-1.05-4.38-3.8-4.51-3.97-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.93-2.21.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16 0 .38-.06.59.45.24.57.8 1.98.87 2.12.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.28-.12.54.15.26.68 1.11 1.45 1.8.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.35-.22.59-.13.24.09 1.51.71 1.77.84.26.13.43.2.5.31.06.11.06.64-.18 1.3Z"
-          ></path></svg
-        >
-        {contact.whatsappDisplay}
-      </a>
+  <Article id="contato" text={contactSection.text} highlight="O primeiro passo é entender a sua situação." tab="orange">
+    <ol class="incisos channels">
+      {
+        channels.map((c, i) => (
+          <li>
+            <span class="channel">{c.label}:</span>{' '}
+            <a
+              class="link-action"
+              href={c.href}
+              {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}
+              {...(c.download ? { download: '' } : {})}
+            >
+              <Icon name={c.icon} />
+              {c.value}
+            </a>
+            {i === channels.length - 1 ? '.' : ';'}
+          </li>
+        ))
+      }
+    </ol>
+  </Article>
 
-      <ul class="mt-16 grid gap-4 border-t border-[oklch(1_0_0/0.18)] pt-10">
-        <li class="grid gap-[0.2rem]">
-          <span class="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[oklch(0.82_0.05_72)]">Atendimento</span>
-          <span class="text-[oklch(0.94_0.01_40)]">{contact.location}</span>
-        </li>
-        <li class="grid gap-[0.2rem]">
-          <span class="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[oklch(0.82_0.05_72)]">Áreas</span>
-          <span class="text-[oklch(0.94_0.01_40)]">Direito Civil e do Consumidor</span>
-        </li>
-      </ul>
-    </div>
-
-    <form
-      class="grid gap-[1.1rem] rounded-panel border border-line bg-surface p-[clamp(1.5rem,3vw,2.25rem)] shadow-lift"
-      data-wa-form
-      data-reveal
-      style="--reveal-delay: 120ms"
-    >
-      <div class="grid gap-[0.45rem]">
-        <label class={label} for="cf-name">Seu nome</label>
-        <input class={field} id="cf-name" name="name" type="text" autocomplete="name" required />
-      </div>
-      <div class="grid gap-[0.45rem]">
-        <label class={label} for="cf-subject">Assunto</label>
-        <select class={field} id="cf-subject" name="subject">
-          {practiceAreas.areas.map((a) => <option value={a.name}>{a.name}</option>)}
-          <option value="Outro assunto">Outro assunto</option>
-        </select>
-      </div>
-      <div class="grid gap-[0.45rem]">
-        <label class={label} for="cf-message">Como posso ajudar?</label>
-        <textarea class={`${field} min-h-24 resize-y`} id="cf-message" name="message" rows="4" required
-          placeholder="Conte resumidamente o que está acontecendo."></textarea>
-      </div>
-      <button class={`${btnForm} mt-1 w-full`} type="submit">Enviar pelo WhatsApp</button>
-      <p class="text-center text-[0.82rem] leading-[1.5] text-muted">{contactSection.formNote}</p>
-    </form>
-  </div>
+  <p class="where">Atendimento em {contact.location}. {profile.role}, {profile.oab}.</p>
 </section>
 
 <style>
-  .contact::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(70% 60% at 100% 0%, oklch(0.5 0.08 258), transparent 60%);
-    pointer-events: none;
+  .channels {
+    gap: 0.7em;
+    margin-top: 1em;
+  }
+  .channel {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .where {
+    margin-top: 2.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-rule);
+    font-size: var(--text-note);
+    font-style: italic;
+    color: var(--color-muted);
   }
 </style>
-
-<script>
-  import { contact } from '../data/site';
-
-  const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get('name') ?? '').trim();
-    const subject = String(data.get('subject') ?? '').trim();
-    const message = String(data.get('message') ?? '').trim();
-
-    const text = `Olá, Thalia! Meu nome é ${name}.\nAssunto: ${subject}.\n\n${message}`;
-    window.open(contact.whatsappLink(text), '_blank', 'noopener');
-  });
-</script>

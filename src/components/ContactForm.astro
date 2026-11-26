@@ -1,0 +1,109 @@
+---
+import { contactSection } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<form class="form" data-wa-form aria-labelledby="form-titulo">
+  <h3 id="form-titulo" class="law-section first">{contactSection.formTitle}</h3>
+
+  <label for="cf-name">Seu nome</label>
+  <input id="cf-name" name="name" type="text" autocomplete="name" required />
+
+  <label for="cf-subject">Assunto</label>
+  <select id="cf-subject" name="subject">
+    {contactSection.subjects.map((s) => <option value={s}>{s}</option>)}
+  </select>
+
+  <label for="cf-message">Mensagem</label>
+  <textarea id="cf-message" name="message" rows="5" required placeholder="Conte em poucas linhas o que está acontecendo."></textarea>
+
+  <button class="btn btn--solid" type="submit">
+    <Icon name="whatsapp" />
+    Enviar pelo WhatsApp
+  </button>
+  <p class="form-note">{contactSection.formNote}</p>
+</form>
+
+<style>
+  /* Formulário impresso: rótulo em versalete, linha para preencher. */
+  .form {
+    display: grid;
+    max-width: 34rem;
+  }
+  .first {
+    margin-top: 0;
+  }
+  label {
+    margin-top: 1.4rem;
+    font: 600 var(--text-label) / 1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.55rem 0.15rem;
+    font: inherit;
+    color: var(--color-ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid var(--color-ink-soft);
+    border-radius: 0;
+    transition:
+      border-color 0.18s var(--ease-out-quint),
+      background-color 0.18s var(--ease-out-quint);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 7.5rem;
+    /* pauta de caderno sob o texto */
+    background-image: repeating-linear-gradient(
+      transparent 0 calc(1.62em - 1px),
+      var(--color-rule) calc(1.62em - 1px) 1.62em
+    );
+    line-height: 1.62;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-ink);
+    background-color: color-mix(in oklch, var(--color-tab-orange) 22%, transparent);
+  }
+  input:user-invalid,
+  textarea:user-invalid {
+    border-bottom-color: var(--color-rubric);
+  }
+  ::placeholder {
+    color: var(--color-muted);
+    font-style: italic;
+  }
+  button {
+    margin-top: 2rem;
+    justify-self: start;
+  }
+  .form-note {
+    margin-top: 0.8rem;
+    font-size: var(--text-note);
+    font-style: italic;
+    color: var(--color-muted);
+  }
+</style>
+
+<script>
+  import { contact } from '../data/site';
+
+  const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const subject = String(data.get('subject') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    const text = `Olá, Thalia! Meu nome é ${name}.\nAssunto: ${subject}.\n\n${message}`;
+    window.open(contact.whatsappLink(text), '_blank', 'noopener');
+  });
+</script>

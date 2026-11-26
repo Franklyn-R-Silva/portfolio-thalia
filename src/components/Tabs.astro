@@ -1,0 +1,106 @@
+---
+import { nav } from '../data/site';
+---
+
+<nav class="tabs" aria-label="Índice">
+  <ul>
+    {
+      nav.map((item) => (
+        <li>
+          <a href={item.href} data-tab={item.tab}>
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  /* Abas adesivas presas na borda de corte do livro. A da seção atual
+     fica inteira para fora; as outras ficam meio escondidas. */
+  .tabs {
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    right: max(0px, calc((100vw - 76rem) / 2 - var(--spacing-tab)));
+    transform: translateY(-50%);
+  }
+  /* Presa à borda: no celular a aba cresce sobre a página; em tela
+     larga ela cresce para fora, sobre o tecido da capa. */
+  ul {
+    display: grid;
+    justify-items: end;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--spacing-tab) - 0.55rem);
+    height: clamp(4.5rem, 14vh, 7.25rem);
+    writing-mode: vertical-rl;
+    font: 650 0.78rem/1 var(--font-sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-ink);
+    background: var(--tab);
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 2px 5px -2px oklch(0.15 0.05 22 / 0.5);
+    transition:
+      width 0.32s var(--ease-out-expo),
+      box-shadow 0.32s var(--ease-out-expo);
+  }
+  a[data-tab='yellow'] {
+    --tab: var(--color-tab-yellow);
+  }
+  a[data-tab='pink'] {
+    --tab: var(--color-tab-pink);
+  }
+  a[data-tab='green'] {
+    --tab: var(--color-tab-green);
+  }
+  a[data-tab='orange'] {
+    --tab: var(--color-tab-orange);
+  }
+  a:hover,
+  a:focus-visible,
+  a[aria-current] {
+    width: var(--spacing-tab);
+    box-shadow: 0 4px 10px -3px oklch(0.15 0.05 22 / 0.6);
+  }
+  a:focus-visible {
+    outline-offset: -4px;
+  }
+  @media (min-width: 81rem) {
+    ul {
+      justify-items: start;
+    }
+  }
+</style>
+
+<script>
+  // Scroll-spy: a aba da parte que está no meio da tela fica puxada.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.tabs a')].map((a) => [a.hash.slice(1), a])
+  );
+  const parts = document.querySelectorAll<HTMLElement>('[data-part]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const current = entry.target.getAttribute('data-part');
+        links.forEach((a, key) => {
+          if (key === current) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+  parts.forEach((p) => io.observe(p));
+</script>

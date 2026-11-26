@@ -1,52 +1,42 @@
 ---
 import { practiceAreas, contact } from '../data/site';
-const eyebrow =
-  "inline-flex items-baseline gap-[0.45rem] font-serif text-[1rem] tracking-[0.01em] text-ink-soft before:content-['§'] before:text-[1.15em] before:font-normal before:text-accent-deep";
+import Article from './Article.astro';
+import Icon from './Icon.astro';
 ---
 
-<section id="atuacao" class="py-[var(--spacing-section)]">
-  <div class="mx-auto w-full max-w-[72rem] px-[clamp(1.25rem,0.5rem+3vw,2.5rem)]">
-    <div class="mb-16 max-w-[52ch]" data-reveal>
-      <p class={eyebrow}>{practiceAreas.title}</p>
-      <h2 class="mt-4 text-step-4">Onde eu posso ajudar você</h2>
-      <p class="mt-4 text-step-1 leading-[1.5] text-muted">{practiceAreas.intro}</p>
-    </div>
+<section id="atuacao" data-part="atuacao" aria-labelledby="atuacao-titulo">
+  <h2 id="atuacao-titulo" class="law-title">{practiceAreas.title}</h2>
 
-    <div class="grid gap-[clamp(1.25rem,3vw,2rem)] md:grid-cols-2">
-      {
-        practiceAreas.areas.map((area) => (
-          <article
-            class="flex flex-col rounded-panel border border-line bg-bg p-[clamp(1.75rem,3vw,2.75rem)] shadow-soft transition-[transform,box-shadow,border-color] duration-300 ease-out-quint hover:-translate-y-1 hover:border-line-strong hover:shadow-float"
-            data-reveal
-          >
-            <h3 class="flex items-baseline gap-3 text-primary before:h-0.5 before:w-9 before:self-center before:bg-accent before:content-['']">
-              {area.name}
-            </h3>
-            <p class="mt-[0.85rem] max-w-[42ch] leading-[1.6] text-muted">{area.summary}</p>
-
-            <ul class="my-10 grid gap-[0.85rem] border-t border-line pt-6">
-              {area.items.map((item) => (
-                <li class="flex items-start gap-[0.7rem] leading-[1.45]">
-                  <svg class="mt-[0.15rem] h-5 w-5 flex-none text-accent-deep" viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M4 10.5l3.5 3.5L16 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <a
-              class="mt-auto inline-flex items-center gap-2 font-semibold text-primary transition-[gap] duration-300 ease-out-quint hover:gap-[0.85rem]"
-              href={contact.whatsappLink(`Olá, Thalia! Preciso de orientação em ${area.name}.`)}
-              target="_blank"
-              rel="noopener"
-            >
-              Falar sobre {area.name}
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        ))
-      }
-    </div>
-  </div>
+  {
+    practiceAreas.areas.map((area) => (
+      <Article id={area.id} note={area.note}>
+        <Fragment slot="caput">
+          <mark data-tab="pink">{area.name}</mark>. {area.lead}
+        </Fragment>
+        <ol class="incisos">
+          {area.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ol>
+        <a
+          class="link-action action"
+          href={contact.whatsappLink(`Olá, Thalia! Gostaria de conversar sobre ${area.name}.`)}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icon name="whatsapp" />
+          Conversar sobre {area.name}
+        </a>
+      </Article>
+    ))
+  }
 </section>
+
+<style>
+  .action {
+    margin: 0.9rem 0 0 1.4rem;
+  }
+  section :global(.art + .art) {
+    margin-top: 2em;
+  }
+</style>

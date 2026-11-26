@@ -1,35 +1,19 @@
 ---
 import { approach } from '../data/site';
-const eyebrow =
-  "inline-flex items-baseline gap-[0.45rem] font-serif text-[1rem] tracking-[0.01em] text-ink-soft before:content-['§'] before:text-[1.15em] before:font-normal before:text-accent-deep";
+import Article from './Article.astro';
 ---
 
-<section id="como-trabalho" class="bg-surface py-[var(--spacing-section)]">
-  <div class="mx-auto w-full max-w-[72rem] px-[clamp(1.25rem,0.5rem+3vw,2.5rem)]">
-    <div class="mb-16 max-w-[52ch]" data-reveal>
-      <p class={eyebrow}>{approach.title}</p>
-      <h2 class="mt-4 text-step-4">Do primeiro contato ao desfecho</h2>
-      <p class="mt-4 text-step-1 leading-[1.5] text-muted">{approach.intro}</p>
-    </div>
-
-    <ol class="grid gap-[clamp(1.25rem,3vw,2rem)] md:grid-cols-3 md:gap-[clamp(1.5rem,3vw,2.75rem)]">
+<section data-part="atuacao" aria-labelledby="atendimento-titulo">
+  <h2 id="atendimento-titulo" class="law-title">{approach.title}</h2>
+  <Article id="atendimento" text={approach.lead}>
+    <ol class="incisos">
       {
-        approach.steps.map((step, i) => (
-          <li
-            class="grid grid-cols-[auto_1fr] items-start gap-5 border-t-2 border-primary py-[clamp(1.5rem,2.5vw,2rem)] md:grid-cols-1 md:gap-3"
-            data-reveal
-            style={`--reveal-delay: ${i * 100}ms`}
-          >
-            <span class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] font-medium leading-[0.9] text-primary">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <div>
-              <h3 class="text-step-1">{step.title}</h3>
-              <p class="mt-[0.6rem] max-w-[42ch] leading-[1.6] text-muted">{step.text}</p>
-            </div>
+        approach.steps.map((step) => (
+          <li>
+            <strong>{step.title}</strong>: {step.text}
           </li>
         ))
       }
     </ol>
-  </div>
+  </Article>
 </section>

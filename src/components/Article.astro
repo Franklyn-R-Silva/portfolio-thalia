@@ -1,0 +1,26 @@
+---
+import { art, type ArticleId } from '../data/site';
+
+// Um artigo: "Art. 4º" + caput (com trecho marcado, opcional) + incisos no slot.
+interface Props {
+  id: ArticleId;
+  text?: string;
+  /** Trecho do texto que recebe marca-texto. */
+  highlight?: string;
+  tab?: 'yellow' | 'pink' | 'green' | 'orange';
+  /** Remissão em itálico miúdo abaixo do artigo. */
+  note?: string;
+}
+const { id, text = '', highlight, tab = 'yellow', note } = Astro.props;
+const [before, after] = highlight && text.includes(highlight) ? text.split(highlight, 2) : [text, undefined];
+---
+
+<div class="art" id={`art-${id}`}>
+  <p>
+    <span class="art-n">Art. {art(id)}</span>
+    <slot name="caput" />
+    {before}{after !== undefined && <mark data-tab={tab}>{highlight}</mark>}{after}
+  </p>
+  <slot />
+  {note && <p class="note">{note}</p>}
+</div>

@@ -1,47 +1,132 @@
 # Thalia Mirelly · Advocacia
 
-Site institucional (one-page) de **Thalia Mirelly** —
-advocacia em **Direito Civil e do Consumidor**, Arapiraca (AL).
+Site de advocacia e portfólio de **Thalia Mirelly de Oliveira**, advogada
+inscrita na **OAB/AL sob o nº 24.257**, em Arapiraca (AL). Uma página só para
+dois públicos:
 
-Construído em **Astro** (saída estática), com identidade visual própria
-(paleta verde *forest ink* em OKLCH, tipografia Libre Caslon Text + Hanken
-Grotesk) e pronto para **Cloudflare Pages**.
+- quem precisa de orientação em **Direito Civil** ou **Direito do Consumidor**
+  entende como ela trabalha e chama no WhatsApp;
+- escritórios e empresas veem formação e experiência e baixam o
+  **currículo em PDF**, gerado dos mesmos dados do site.
 
----
-
-## ✅ Antes de publicar — preencher placeholders
-
-Abra `src/data/site.ts` e substitua os campos marcados com `TODO`:
-
-| Campo | O quê |
-|---|---|
-| `profile.oab` | Número real da inscrição (ex.: `OAB/AL 12.345`) |
-| `site.domain` / `site.url` | Domínio final registrado |
-| `astro.config.mjs` → `site` | Mesmo domínio (canonical / OG) |
-
-E adicione a foto em `public/images/thalia.jpg` (ver
-`public/images/README.md`). Sem a foto, um monograma aparece no lugar.
-
-> ⚖️ **Conformidade OAB:** o conteúdo segue o tom informativo exigido pelo
-> Provimento nº 205/2021 (sem promessa de resultado ou captação). Só use o
-> título "Advogada" com inscrição ativa na OAB.
+Direção visual: **"Vade Mecum anotado"** — papel bíblia branco-frio, rubrica
+vermelha nos títulos, capa vermelho-código e abas fluorescentes como
+navegação. Detalhes em `DESIGN.md` e no brief em `.impeccable/surfaces/`.
 
 ---
 
-## 🚀 Desenvolvimento
+## Stack
+
+- **Astro 5** com saída estática.
+- **Tailwind CSS v4** (via `@tailwindcss/vite`); os tokens de cor, tipo e
+  medida ficam no bloco `@theme` de `src/styles/global.css`.
+- **Fontes auto-hospedadas** em `public/fonts/` (WOFF2): Source Serif 4 (texto
+  e títulos), Archivo (abas e rótulos) e Pinyon Script (assinatura). Nada é
+  carregado de serviços externos.
+- Retrato em **WebP** (`public/images/`), com o original em `src/assets/`.
+- Deploy no **Cloudflare Pages**.
+
+Requer Node 20+ (testado em Node 22).
 
 ```bash
 npm install      # instalar dependências
 npm run dev      # servidor local em http://localhost:4321
 npm run build    # gera o site estático em dist/
 npm run preview  # pré-visualiza o build
+npm run curriculo  # regera o currículo PDF e a og-image (ver abaixo)
 ```
-
-Requer Node 18+ (testado em Node 22).
 
 ---
 
-## ☁️ Deploy no Cloudflare Pages
+## Estrutura
+
+```
+.
+├─ PRODUCT.md                  → produto, públicos e restrições (OAB)
+├─ DESIGN.md                   → sistema visual do site
+├─ .impeccable/surfaces/       → brief da página (e do currículo)
+├─ .claude/                    → impeccable: skill, agentes e hooks
+├─ scripts/
+│  ├─ gerar-curriculo.mjs      → gera o PDF do currículo e a og-image
+│  └─ og.html                  → arte da og-image (1200 × 630)
+├─ src/
+│  ├─ data/site.ts             → todo o conteúdo (fonte única)
+│  ├─ styles/global.css        → fontes, tokens e estilos de base
+│  ├─ layouts/Base.astro       → <head>, SEO, Open Graph, JSON-LD
+│  ├─ components/              → seções da página
+│  ├─ pages/index.astro        → a página do site
+│  ├─ pages/curriculo.astro    → currículo A4 (/curriculo, noindex)
+│  └─ assets/thalia.png        → retrato original
+└─ public/
+   ├─ fonts/                   → WOFF2 auto-hospedadas
+   ├─ images/                  → thalia-768.webp, thalia-480.webp
+   ├─ curriculo-thalia-mirelly.pdf  → gerado por `npm run curriculo`
+   ├─ og-image.png             → gerado por `npm run curriculo`
+   └─ favicon.svg
+```
+
+---
+
+## Como editar o conteúdo
+
+Todo o texto do site e do currículo está em **`src/data/site.ts`**: `site`
+(título, descrição, domínio), `profile`, `contact`, `about`, `practiceAreas`,
+`approach`, `timeline` (formação, cursos, experiência e competências),
+`contactSection` e `legalNotice`. Edite ali; os componentes e a página
+`/curriculo` se atualizam sozinhos. Siga os comentários do arquivo (por
+exemplo, a ordem dos artigos numerados).
+
+O PDF do currículo é um arquivo estático: depois de mudar `profile`,
+`contact`, `practiceAreas` ou `timeline`, rode `npm run curriculo` e faça
+commit do PDF novo.
+
+### Em aberto
+
+| Campo | Onde | Observação |
+|---|---|---|
+| `contact.email` | `src/data/site.ts` | Vazio. O e-mail só aparece (site e currículo) quando preenchido. |
+| `contact.linkedin` | `src/data/site.ts` | Vazio. Mesmo comportamento do e-mail. |
+| `site.url` | `src/data/site.ts` e `astro.config.mjs` (`site`) | Domínio final; usado no canonical, no Open Graph e no JSON-LD. |
+
+Depois de preencher, rode `npm run curriculo` para o PDF trazer os contatos novos.
+
+---
+
+## Currículo em PDF e og-image
+
+```bash
+npm run curriculo
+```
+
+O script `scripts/gerar-curriculo.mjs` (Node puro, sem dependências extras):
+
+1. roda `astro build` e sobe o `astro preview` em `127.0.0.1:4391`;
+2. imprime `/curriculo/` com o Chrome/Chromium headless em
+   **`public/curriculo-thalia-mirelly.pdf`** (A4, uma página; o script acusa
+   erro se passar disso) e derruba o preview, mesmo em caso de erro;
+3. tira o print de `scripts/og.html` em **`public/og-image.png`**
+   (1200 × 630), a imagem que aparece ao compartilhar o link.
+
+Precisa de um Chrome ou Chromium instalado. O script procura
+`chromium-browser`, `chromium` e `google-chrome` no `PATH`; para usar outro:
+
+```bash
+CHROME_BIN=/caminho/do/chrome npm run curriculo
+```
+
+A página `/curriculo` também funciona no navegador (folha A4 centralizada,
+com o link "Baixar PDF") e pode ser impressa direto com Ctrl+P. Ela tem
+`noindex`, para não concorrer com a página principal nas buscas.
+
+Os dois arquivos gerados vão para o Git: o build do Cloudflare Pages não tem
+navegador e só copia o que está em `public/`.
+
+---
+
+## Deploy no Cloudflare Pages
+
+Se o conteúdo mudou, rode `npm run curriculo` antes e faça commit do PDF e
+da og-image.
 
 ### Opção A — via linha de comando (Wrangler)
 
@@ -50,7 +135,8 @@ npm run build
 npx wrangler pages deploy dist --project-name=thalia-mirelly
 ```
 
-(É necessário `npx wrangler login` na primeira vez.)
+(É necessário `npx wrangler login` na primeira vez.) O atalho
+`npm run deploy` faz o build e o deploy em sequência.
 
 ### Opção B — via Git (deploy contínuo)
 
@@ -67,25 +153,50 @@ repositório. Configuração de build:
 
 Em **Custom domains**, adicione o domínio e siga as instruções de DNS.
 Para `.adv.br` é exigida comprovação de inscrição na OAB no registro.br.
+Atualize `site.url` e `astro.config.mjs` com o domínio escolhido.
 
 ---
 
-## 🗂️ Estrutura
+## Conformidade com o Provimento nº 205/2021 (CFOAB)
 
-```
-src/
-├─ data/site.ts          → conteúdo e configuração (fonte única)
-├─ styles/global.css     → tokens de design (OKLCH) + base
-├─ layouts/Base.astro    → <head>, SEO, fontes, JSON-LD, reveal
-├─ components/           → Header, Hero, About, PracticeAreas,
-│                          Approach, Timeline, Contact, Footer, Monogram
-└─ pages/index.astro     → composição da página
-public/
-├─ favicon.svg
-└─ images/               → thalia.jpg, og-image.png
-```
+A publicidade na advocacia tem caráter **informativo**, com discrição e
+sobriedade. Ao editar textos, mantenha:
 
-## ✏️ Como editar textos
+- nenhuma promessa de resultado;
+- nenhum preço, honorário ou condição de pagamento;
+- nenhuma comparação com colegas;
+- nenhum depoimento de cliente, número de casos, cliente ou prêmio
+  (não existem; não invente);
+- nenhuma forma de captação de clientela;
+- o aviso legal do rodapé (`legalNotice` em `site.ts`).
 
-Quase todo o conteúdo (nome, contato, áreas, trajetória, textos) está em
-**`src/data/site.ts`**. Edite ali — os componentes se atualizam sozinhos.
+O título "Advogada" só vale com inscrição ativa. O número OAB/AL 24.257 foi
+informado pela titular; confira no Cadastro Nacional dos Advogados (CNA)
+antes de publicar.
+
+---
+
+## Design com o impeccable
+
+O projeto usa o [impeccable](https://impeccable.style) para direção e revisão
+de design no Claude Code:
+
+- **Skill** em `.claude/skills/impeccable/`.
+- **Hooks** em `.claude/settings.json`: checagens rápidas depois de cada
+  edição em arquivos de interface e uma revisão completa ao fim da sessão.
+- **Agentes** em `.claude/agents/` (revisão final, movimento, documentação,
+  produção de imagens e aplicação de edições manuais).
+- **Contexto**: `PRODUCT.md` (produto, públicos e restrições) e `DESIGN.md`
+  (sistema visual) na raiz; `.impeccable/surfaces/src-pages-index-astro.md`
+  guarda o brief da página e do currículo. O resto de `.impeccable/` é
+  temporário e está no `.gitignore`.
+
+Comandos úteis no Claude Code:
+
+| Comando | Para quê |
+|---|---|
+| `/impeccable critique src/pages/index.astro` | Revisão de UX com nota por heurística |
+| `/impeccable audit` | Acessibilidade, desempenho e responsividade |
+| `/impeccable polish` | Última passada antes de publicar |
+| `/impeccable typeset`, `layout`, `harden` | Ajustes pontuais de tipografia, layout e casos-limite |
+| `/impeccable document` | Regera o `DESIGN.md` a partir do código |

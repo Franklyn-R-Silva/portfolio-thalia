@@ -10,6 +10,7 @@ interface Props {
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
+const sameAs = [contact.linkedin].filter(Boolean);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -17,6 +18,8 @@ const jsonLd = {
   name: profile.name,
   description: site.description,
   url: site.url,
+  image: new URL('/images/thalia-768.webp', site.url).href,
+  identifier: profile.oab,
   areaServed: `${profile.city}, ${profile.state}`,
   address: {
     '@type': 'PostalAddress',
@@ -25,11 +28,10 @@ const jsonLd = {
     addressCountry: 'BR',
   },
   telephone: `+${contact.whatsappDigits}`,
+  ...(contact.email ? { email: contact.email } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
   knowsLanguage: 'pt-BR',
-  makesOffer: practiceAreas.areas.map((a) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: a.name },
-  })),
+  knowsAbout: practiceAreas.areas.map((a) => a.name),
 };
 ---
 
@@ -42,63 +44,68 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
-    <meta name="theme-color" content="#2b3a5e" />
+    <meta name="theme-color" content="#651c1d" />
     <meta name="author" content={profile.name} />
     <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={profile.shortName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Fontes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Pinyon+Script&display=swap"
-      rel="stylesheet"
-    />
-
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a
-      href="#conteudo"
-      class="absolute left-4 top-[-3rem] z-[var(--z-toast)] rounded-btn bg-primary px-4 py-[0.65rem] text-primary-ink transition-[top] duration-150 ease-out-quint focus:top-4"
-      >Pular para o conteúdo</a
-    >
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <slot />
 
     <script>
-      // Revela seções ao entrar na viewport. O conteúdo já é visível por
-      // padrão (CSS); isto apenas adiciona o refinamento quando permitido.
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const items = document.querySelectorAll('[data-reveal]');
-
-      if (reduce || !('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('is-visible'));
-      } else {
+      // Marca-texto: passa o traço uma vez quando o trecho entra na tela.
+      // Sem JS ou com reduced-motion o destaque já aparece pronto (CSS).
+      const marks = document.querySelectorAll('mark');
+      if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
-              }
-            });
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-marked');
+              io.unobserve(entry.target);
+            }
           },
-          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+          { rootMargin: '0px 0px -12% 0px' }
         );
-        items.forEach((el) => io.observe(el));
+        marks.forEach((m) => io.observe(m));
+      } else {
+        marks.forEach((m) => m.classList.add('is-marked'));
       }
     </script>
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    padding: 0.7rem 1rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font: 600 0.9rem/1 var(--font-sans);
+    transition: top 0.15s var(--ease-out-quint);
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+</style>
