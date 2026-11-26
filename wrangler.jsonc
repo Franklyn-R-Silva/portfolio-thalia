@@ -1,0 +1,11 @@
+// Site 100% estático: o Worker só serve a pasta dist (sem adapter, sem SSR).
+// Ter este arquivo impede o `wrangler deploy` do Workers Builds de rodar a
+// autoconfiguração (`astro add cloudflare`), que quebrava o deploy.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-thalia",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist"
+  }
+}
