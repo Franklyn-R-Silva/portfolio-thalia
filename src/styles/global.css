@@ -248,7 +248,7 @@
     border: 1.5px solid var(--color-ink);
     border-radius: 2px;
     transition:
-      transform 0.18s var(--ease-out-quint),
+      transform 0.12s var(--ease-out-quint),
       box-shadow 0.18s var(--ease-out-quint),
       background-color 0.18s var(--ease-out-quint);
   }
@@ -265,16 +265,20 @@
     background: transparent;
     color: var(--color-ink);
   }
-  .btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px -6px oklch(0.2 0.02 260 / 0.45);
-  }
-  .btn--line:hover {
-    background: var(--color-paper-shade);
+  /* Hover só dá sombra (o bloco não foge do ponteiro) e só onde há ponteiro,
+     para o toque não deixar o hover preso; o clique afunda a tinta na folha. */
+  @media (hover: hover) {
+    .btn:hover {
+      box-shadow: 0 6px 14px -6px oklch(0.2 0.02 260 / 0.45);
+    }
+    .btn--line:hover {
+      background: var(--color-paper-shade);
+    }
   }
   .btn:active {
-    transform: none;
+    transform: translateY(1px);
     box-shadow: none;
+    transition-duration: 0.06s;
   }
   .link-action {
     display: inline-flex;
@@ -303,6 +307,9 @@ mark {
   --mark: var(--color-tab-yellow);
   color: inherit;
   background-color: transparent;
+}
+mark,
+.art-n {
   background-image: linear-gradient(
     100deg,
     transparent 0.2em,
@@ -316,6 +323,7 @@ mark {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   padding-inline: 0.12em;
+  margin-inline: -0.12em; /* o traço passa da letra sem empurrar a pontuação */
 }
 mark[data-tab='pink'] {
   --mark: var(--color-tab-pink);
@@ -327,6 +335,15 @@ mark[data-tab='orange'] {
   --mark: var(--color-tab-orange);
 }
 
+/* Remissão: quem segue "v. art. 9º" chega ao artigo e o número dele recebe o
+   traço enquanto for o destino (:target, sem JS). Cor = --mark do Article. */
+.art-n {
+  background-size: 0% 0.95em;
+}
+.art:target .art-n {
+  background-size: 100% 0.95em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .js mark {
     background-size: 0% 0.95em;
@@ -334,6 +351,10 @@ mark[data-tab='orange'] {
   }
   .js mark.is-marked {
     background-size: 100% 0.95em;
+  }
+  /* o atraso deixa a rolagem suave chegar antes de o traço passar; sair é instantâneo */
+  .art:target .art-n {
+    transition: background-size 0.6s var(--ease-out-expo) 0.35s;
   }
 }
 

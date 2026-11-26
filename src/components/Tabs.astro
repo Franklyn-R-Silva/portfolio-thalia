@@ -23,13 +23,15 @@ import { nav } from '../data/site';
     position: fixed;
     z-index: 20;
     top: 50%;
-    right: max(0px, calc((100vw - 76rem) / 2 - var(--spacing-tab)));
+    right: max(0px, calc((100% - 76rem) / 2 - var(--spacing-tab)));
     transform: translateY(-50%);
   }
   /* Presa à borda: no celular a aba cresce sobre a página; em tela
      larga ela cresce para fora, sobre o tecido da capa. */
   ul {
     display: grid;
+    /* trilho fixo: a aba puxada cresce sozinha, sem arrastar as vizinhas */
+    grid-template-columns: var(--spacing-tab);
     justify-items: end;
     gap: 0.4rem;
     list-style: none;
@@ -51,9 +53,10 @@ import { nav } from '../data/site';
     background: var(--tab);
     border-radius: 0 3px 3px 0;
     box-shadow: 0 2px 5px -2px oklch(0.15 0.05 22 / 0.5);
+    /* recolher (0,2 s) é mais rápido que puxar (0,32 s, nos estados abaixo) */
     transition:
-      width 0.32s var(--ease-out-expo),
-      box-shadow 0.32s var(--ease-out-expo);
+      width 0.2s var(--ease-out-expo),
+      box-shadow 0.2s var(--ease-out-expo);
   }
   a[data-tab='yellow'] {
     --tab: var(--color-tab-yellow);
@@ -67,11 +70,19 @@ import { nav } from '../data/site';
   a[data-tab='orange'] {
     --tab: var(--color-tab-orange);
   }
-  a:hover,
   a:focus-visible,
   a[aria-current] {
     width: var(--spacing-tab);
     box-shadow: 0 4px 10px -3px oklch(0.15 0.05 22 / 0.6);
+    transition-duration: 0.32s;
+  }
+  /* no toque o :hover fica preso depois do toque e deixaria duas abas puxadas */
+  @media (hover: hover) {
+    a:hover {
+      width: var(--spacing-tab);
+      box-shadow: 0 4px 10px -3px oklch(0.15 0.05 22 / 0.6);
+      transition-duration: 0.32s;
+    }
   }
   a:focus-visible {
     outline-offset: -4px;

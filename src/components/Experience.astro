@@ -12,7 +12,7 @@ const { experience, skills } = timeline;
     experience.items.map((item) => (
       <Article id={item.id} text={item.detail} highlight={'highlight' in item ? item.highlight : undefined} tab="green">
         <Fragment slot="caput">
-          <strong>{item.title}</strong>, {item.org} <span class="period">({item.period})</span>.{' '}
+          <strong>{item.title}</strong>, {item.org}<span class="period"> ({item.period})</span>.{' '}
         </Fragment>
       </Article>
     ))

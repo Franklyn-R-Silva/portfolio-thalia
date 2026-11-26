@@ -15,7 +15,7 @@ const { id, text = '', highlight, tab = 'yellow', note } = Astro.props;
 const [before, after] = highlight && text.includes(highlight) ? text.split(highlight, 2) : [text, undefined];
 ---
 
-<div class="art" id={`art-${id}`}>
+<div class="art" id={`art-${id}`} style={`--mark: var(--color-tab-${tab})`}>
   <p>
     <span class="art-n">Art. {art(id)}</span>
     <slot name="caput" />

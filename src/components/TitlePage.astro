@@ -15,6 +15,16 @@ import Icon from './Icon.astro';
   <p class="summary">{profile.summary}</p>
 
   <p class="signature" aria-hidden="true">{profile.shortName}</p>
+  <script is:inline>
+    // Segura a escrita até a Pinyon chegar (no máximo 1,2 s): a caneta não escreve na fonte reserva.
+    (function (s, f) {
+      if (!f || f.check('1em "Pinyon Script"')) return;
+      s.style.animationPlayState = 'paused';
+      var go = function () { s.style.animationPlayState = ''; };
+      f.load('1em "Pinyon Script"').then(go, go);
+      setTimeout(go, 1200);
+    })(document.currentScript.previousElementSibling, document.fonts);
+  </script>
 
   <div class="actions">
     <a class="btn btn--solid" href={contact.whatsappLink()} target="_blank" rel="noopener">
@@ -79,6 +89,25 @@ import Icon from './Icon.astro';
     line-height: 1.25;
     color: var(--color-pen);
     transform: rotate(-4deg);
+    /* caixa do tamanho do nome: a escrita percorre só a tinta, não a linha toda */
+    width: fit-content;
+  }
+  /* O momento autoral: a assinatura é escrita uma vez, da esquerda para a
+     direita, no ângulo da caneta. Só com JS (.js) e sem reduced-motion; o CSS
+     termina sozinho e o estado final não tem recorte. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .signature {
+      animation: assinar 0.9s cubic-bezier(0.4, 0.1, 0.3, 1) 0.35s backwards;
+    }
+  }
+  @keyframes assinar {
+    /* folga em volta da caixa: hastes e floreios da Pinyon não "pulam" no fim */
+    from {
+      clip-path: inset(-1em calc(100% + 0.5em) -1em -0.5em);
+    }
+    to {
+      clip-path: inset(-1em -0.5em);
+    }
   }
   .actions {
     display: grid;
