@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T21:07:56+00:00",
+  "title": "Design System: Thalia Mirelly · Advogada",
+  "extensions": {
+    "colorMeta": {
+      "cover": {
+        "role": "primary",
+        "displayName": "Vermelho-código da capa",
+        "canonical": "oklch(0.33 0.1 22)",
+        "tonalRamp": [
+          "oklch(0.15 0.045 22)",
+          "oklch(0.25 0.07 22)",
+          "oklch(0.35 0.09 22)",
+          "oklch(0.45 0.1 22)",
+          "oklch(0.55 0.1 22)",
+          "oklch(0.65 0.09 22)",
+          "oklch(0.8 0.06 22)",
+          "oklch(0.95 0.025 22)"
+        ]
+      },
+      "cover-deep": {
+        "role": "primary",
+        "displayName": "Vermelho-código fechado",
+        "canonical": "oklch(0.26 0.08 22)",
+        "tonalRamp": [
+          "oklch(0.15 0.036 22)",
+          "oklch(0.25 0.056 22)",
+          "oklch(0.35 0.072 22)",
+          "oklch(0.45 0.08 22)",
+          "oklch(0.55 0.08 22)",
+          "oklch(0.65 0.072 22)",
+          "oklch(0.8 0.048 22)",
+          "oklch(0.95 0.02 22)"
+        ]
+      },
+      "cover-ink": {
+        "role": "primary",
+        "displayName": "Gravação clara",
+        "canonical": "oklch(0.94 0.018 40)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 40)",
+          "oklch(0.25 0.013 40)",
+          "oklch(0.35 0.016 40)",
+          "oklch(0.45 0.018 40)",
+          "oklch(0.55 0.018 40)",
+          "oklch(0.65 0.016 40)",
+          "oklch(0.8 0.011 40)",
+          "oklch(0.95 0.004 40)"
+        ]
+      },
+      "cover-muted": {
+        "role": "primary",
+        "displayName": "Gravação apagada",
+        "canonical": "oklch(0.82 0.035 30)",
+        "tonalRamp": [
+          "oklch(0.15 0.016 30)",
+          "oklch(0.25 0.025 30)",
+          "oklch(0.35 0.032 30)",
+          "oklch(0.45 0.035 30)",
+          "oklch(0.55 0.035 30)",
+          "oklch(0.65 0.032 30)",
+          "oklch(0.8 0.021 30)",
+          "oklch(0.95 0.009 30)"
+        ]
+      },
+      "rubric": {
+        "role": "secondary",
+        "displayName": "Rubrica",
+        "canonical": "oklch(0.47 0.17 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.077 25)",
+          "oklch(0.25 0.119 25)",
+          "oklch(0.35 0.153 25)",
+          "oklch(0.45 0.17 25)",
+          "oklch(0.55 0.17 25)",
+          "oklch(0.65 0.153 25)",
+          "oklch(0.8 0.102 25)",
+          "oklch(0.95 0.043 25)"
+        ]
+      },
+      "tab-yellow": {
+        "role": "tertiary",
+        "displayName": "Amarelo-aba",
+        "canonical": "oklch(0.93 0.16 103)",
+        "tonalRamp": [
+          "oklch(0.15 0.072 103)",
+          "oklch(0.25 0.112 103)",
+          "oklch(0.35 0.144 103)",
+          "oklch(0.45 0.16 103)",
+          "oklch(0.55 0.16 103)",
+          "oklch(0.65 0.144 103)",
+          "oklch(0.8 0.096 103)",
+          "oklch(0.95 0.04 103)"
+        ]
+      },
+      "tab-pink": {
+        "role": "tertiary",
+        "displayName": "Rosa-aba",
+        "canonical": "oklch(0.82 0.13 350)",
+        "tonalRamp": [
+          "oklch(0.15 0.059 350)",
+          "oklch(0.25 0.091 350)",
+          "oklch(0.35 0.117 350)",
+          "oklch(0.45 0.13 350)",
+          "oklch(0.55 0.13 350)",
+          "oklch(0.65 0.117 350)",
+          "oklch(0.8 0.078 350)",
+          "oklch(0.95 0.033 350)"
+        ]
+      },
+      "tab-green": {
+        "role": "tertiary",
+        "displayName": "Verde-aba",
+        "canonical": "oklch(0.87 0.16 148)",
+        "tonalRamp": [
+          "oklch(0.15 0.072 148)",
+          "oklch(0.25 0.112 148)",
+          "oklch(0.35 0.144 148)",
+          "oklch(0.45 0.16 148)",
+          "oklch(0.55 0.16 148)",
+          "oklch(0.65 0.144 148)",
+          "oklch(0.8 0.096 148)",
+          "oklch(0.95 0.04 148)"
+        ]
+      },
+      "tab-orange": {
+        "role": "tertiary",
+        "displayName": "Laranja-aba",
+        "canonical": "oklch(0.83 0.14 62)",
+        "tonalRamp": [
+          "oklch(0.15 0.063 62)",
+          "oklch(0.25 0.098 62)",
+          "oklch(0.35 0.126 62)",
+          "oklch(0.45 0.14 62)",
+          "oklch(0.55 0.14 62)",
+          "oklch(0.65 0.126 62)",
+          "oklch(0.8 0.084 62)",
+          "oklch(0.95 0.035 62)"
+        ]
+      },
+      "pen": {
+        "role": "tertiary",
+        "displayName": "Azul de caneta",
+        "canonical": "oklch(0.42 0.17 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.077 262)",
+          "oklch(0.25 0.119 262)",
+          "oklch(0.35 0.153 262)",
+          "oklch(0.45 0.17 262)",
+          "oklch(0.55 0.17 262)",
+          "oklch(0.65 0.153 262)",
+          "oklch(0.8 0.102 262)",
+          "oklch(0.95 0.043 262)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel bíblia",
+        "canonical": "oklch(0.972 0.004 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 250)",
+          "oklch(0.25 0.003 250)",
+          "oklch(0.35 0.004 250)",
+          "oklch(0.45 0.004 250)",
+          "oklch(0.55 0.004 250)",
+          "oklch(0.65 0.004 250)",
+          "oklch(0.8 0.002 250)",
+          "oklch(0.95 0.001 250)"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Papel sombreado",
+        "canonical": "oklch(0.93 0.006 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 250)",
+          "oklch(0.25 0.004 250)",
+          "oklch(0.35 0.005 250)",
+          "oklch(0.45 0.006 250)",
+          "oklch(0.55 0.006 250)",
+          "oklch(0.65 0.005 250)",
+          "oklch(0.8 0.004 250)",
+          "oklch(0.95 0.002 250)"
+        ]
+      },
+      "paper-edge": {
+        "role": "neutral",
+        "displayName": "Corte do papel",
+        "canonical": "oklch(0.86 0.008 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 250)",
+          "oklch(0.25 0.006 250)",
+          "oklch(0.35 0.007 250)",
+          "oklch(0.45 0.008 250)",
+          "oklch(0.55 0.008 250)",
+          "oklch(0.65 0.007 250)",
+          "oklch(0.8 0.005 250)",
+          "oklch(0.95 0.002 250)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "oklch(0.84 0.008 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 250)",
+          "oklch(0.25 0.006 250)",
+          "oklch(0.35 0.007 250)",
+          "oklch(0.45 0.008 250)",
+          "oklch(0.55 0.008 250)",
+          "oklch(0.65 0.007 250)",
+          "oklch(0.8 0.005 250)",
+          "oklch(0.95 0.002 250)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(0.2 0.012 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 260)",
+          "oklch(0.25 0.008 260)",
+          "oklch(0.35 0.011 260)",
+          "oklch(0.45 0.012 260)",
+          "oklch(0.55 0.012 260)",
+          "oklch(0.65 0.011 260)",
+          "oklch(0.8 0.007 260)",
+          "oklch(0.95 0.003 260)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta aguada",
+        "canonical": "oklch(0.34 0.012 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 260)",
+          "oklch(0.25 0.008 260)",
+          "oklch(0.35 0.011 260)",
+          "oklch(0.45 0.012 260)",
+          "oklch(0.55 0.012 260)",
+          "oklch(0.65 0.011 260)",
+          "oklch(0.8 0.007 260)",
+          "oklch(0.95 0.003 260)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Tinta de nota",
+        "canonical": "oklch(0.46 0.012 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 260)",
+          "oklch(0.25 0.008 260)",
+          "oklch(0.35 0.011 260)",
+          "oklch(0.45 0.012 260)",
+          "oklch(0.55 0.012 260)",
+          "oklch(0.65 0.011 260)",
+          "oklch(0.8 0.007 260)",
+          "oklch(0.95 0.003 260)"
+        ]
+      },
+      "cover-rule": {
+        "role": "primary",
+        "displayName": "Filete da capa",
+        "canonical": "oklch(1 0 0 / 0.08)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.25 0 0)",
+          "oklch(0.35 0 0)",
+          "oklch(0.45 0 0)",
+          "oklch(0.55 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.8 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "cover-rule-strong": {
+        "role": "primary",
+        "displayName": "Filete do aviso",
+        "canonical": "oklch(1 0 0 / 0.12)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.25 0 0)",
+          "oklch(0.35 0 0)",
+          "oklch(0.45 0 0)",
+          "oklch(0.55 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.8 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "print-paper": {
+        "role": "neutral",
+        "displayName": "Papel de impressora",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.25 0 0)",
+          "oklch(0.35 0 0)",
+          "oklch(0.45 0 0)",
+          "oklch(0.55 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.8 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "O nome em corpo de capa na folha de rosto; \"de Oliveira\" a 0,42em em itálico 400."
+      },
+      "signature": {
+        "displayName": "Assinatura",
+        "purpose": "O autógrafo em azul de caneta na folha de rosto, escrito uma vez."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "h2 de cada parte: versalete total, centrado, em rubrica."
+      },
+      "section": {
+        "displayName": "Seção",
+        "purpose": "h3 que divide o Título: versalete total, centrado, tinta aguada."
+      },
+      "lead": {
+        "displayName": "Ementa",
+        "purpose": "A ementa de lei sob o nome: bloco recuado à direita, alinhado à esquerda, máx. min(27ch, 84%)."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Caput, incisos e alíneas (máx. 66ch), algarismos de texto."
+      },
+      "note": {
+        "displayName": "Nota",
+        "purpose": "Remissões, legendas, observações e aviso legal, em itálico."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Aparato em caixa alta, Archivo a 75%: cabeço corrido (intervalo de artigos), fólio, colofão, rótulos de campo, cargo da contracapa."
+      },
+      "tab": {
+        "displayName": "Aba",
+        "purpose": "Rótulo vertical das quatro abas, Archivo a 75%."
+      },
+      "button": {
+        "displayName": "Botão",
+        "purpose": "Texto dos botões de tinta."
+      },
+      "link": {
+        "displayName": "Link de ação",
+        "purpose": "Texto dos links de ação com ícone."
+      },
+      "signature-cover": {
+        "displayName": "Assinatura da capa",
+        "purpose": "O nome na contracapa, em tinta chapada da capa, sem relevo."
+      },
+      "role": {
+        "displayName": "Ofício",
+        "purpose": "\"Advogada · OAB/AL 24.257\" sob o nome, em tinta, Archivo a 75%."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bloco-de-paginas",
+        "value": "1px 0 0 var(--color-paper-edge), 2px 0 0 var(--color-paper), 3px 0 0 var(--color-paper-edge), 4px 0 0 var(--color-paper), 5px 0 0 var(--color-paper-edge), -1px 0 0 var(--color-paper-edge), -2px 0 0 var(--color-paper), -3px 0 0 var(--color-paper-edge), 0 22px 44px -18px oklch(0.12 0.06 22 / 0.7)",
+        "purpose": "Espessura das folhas na borda de corte e sombra do livro sobre o tecido; só na abertura (Spread)."
+      },
+      {
+        "name": "lombada",
+        "value": "linear-gradient(90deg, transparent, oklch(0.3 0.02 250 / 0.06) 38%, oklch(0.3 0.02 250 / 0.16) 49.5%, oklch(0.3 0.02 250 / 0.06) 61%, transparent)",
+        "purpose": "Dobra de 5rem no meio da abertura, a partir de 64rem (pseudo-elemento, não box-shadow)."
+      },
+      {
+        "name": "aba-repouso",
+        "value": "0 2px 5px -2px oklch(0.15 0.05 22 / 0.5)",
+        "purpose": "Aba adesiva colada na borda."
+      },
+      {
+        "name": "aba-puxada",
+        "value": "0 4px 10px -3px oklch(0.15 0.05 22 / 0.6)",
+        "purpose": "Aba da parte atual, em foco ou sob o ponteiro."
+      },
+      {
+        "name": "tinta-erguida",
+        "value": "0 6px 14px -6px oklch(0.2 0.02 260 / 0.45)",
+        "purpose": "Botão sob o ponteiro, só com (hover: hover); some no clique."
+      },
+      {
+        "name": "folha-curriculo",
+        "value": "0 1px 2px oklch(0.2 0.012 260 / 0.08), 0 8px 28px oklch(0.2 0.012 260 / 0.1)",
+        "purpose": "Folha A4 do /curriculo sobre a mesa; desligada no celular e na impressão."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Gestos de papel: aba, marca-texto, remissão."
+      },
+      {
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Estados de controle: botão, link, campo, link de pular."
+      },
+      {
+        "name": "ease-pen",
+        "value": "cubic-bezier(0.4, 0.1, 0.3, 1)",
+        "purpose": "Assinatura escrita (keyframes assinar)."
+      },
+      {
+        "name": "assinatura",
+        "value": "0.9s ease-pen 0.35s backwards; espera a Pinyon no máximo 1.2s",
+        "purpose": "Recorte da esquerda para a direita, uma vez; só com .js e sem reduced-motion."
+      },
+      {
+        "name": "marca-texto",
+        "value": "background-size 0.9s ease-out-expo 0.15s; +0.2s por trecho, no máximo 4 passos",
+        "purpose": "Traço passado uma vez quando o trecho entra na tela (rootMargin 0 0 -12% 0)."
+      },
+      {
+        "name": "aba-puxar",
+        "value": "width, box-shadow 0.32s ease-out-expo",
+        "purpose": "Abas de todas as partes na faixa do meio da tela saem (data-open); aria-current só na primeira; também foco e hover com ponteiro."
+      },
+      {
+        "name": "aba-recolher",
+        "value": "width, box-shadow 0.2s ease-out-expo",
+        "purpose": "Recolher é mais rápido que puxar."
+      },
+      {
+        "name": "remissao",
+        "value": "background-size 0.6s ease-out-expo 0.35s",
+        "purpose": "Número do artigo :target recebe o traço depois da rolagem suave; sair é instantâneo; sem JS."
+      },
+      {
+        "name": "estado",
+        "value": "0.18s ease-out-quint",
+        "purpose": "Sombra e fundo do botão, sublinhado do link de ação, linha e aguada do campo."
+      },
+      {
+        "name": "clique",
+        "value": "transform translateY(1px) 0.06s",
+        "purpose": "A tinta do botão afunda na folha."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "scroll-behavior: auto; animation/transition-duration: 0.01ms",
+        "purpose": "Tudo aparece no estado final."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "prancha-e-acoes",
+        "value": "30rem"
+      },
+      {
+        "name": "contracapa-tres-colunas",
+        "value": "48rem"
+      },
+      {
+        "name": "livro-aberto",
+        "value": "64rem"
+      },
+      {
+        "name": "abas-sobre-o-tecido",
+        "value": "81rem"
+      },
+      {
+        "name": "curriculo-folha-corrida",
+        "value": "max-width: 800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão sólido de tinta",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "A ação principal (WhatsApp): bloco de tinta preta sólida, a única cor de ação do site.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12.04 2.5c-5.24 0-9.5 4.24-9.5 9.47 0 1.67.44 3.3 1.28 4.74L2.5 21.5l4.94-1.29a9.5 9.5 0 0 0 4.6 1.17h.01c5.23 0 9.49-4.24 9.49-9.47a9.4 9.4 0 0 0-2.78-6.7 9.43 9.43 0 0 0-6.72-2.71Zm5.56 13.4c-.24.66-1.39 1.26-1.9 1.3-.49.05-.94.24-3.17-.66-2.68-1.05-4.38-3.8-4.51-3.97-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.93-2.21.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16 0 .38-.06.59.45.24.57.8 1.98.87 2.12.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.28-.12.54.15.26.68 1.11 1.45 1.8.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.35-.22.59-.13.24.09 1.51.71 1.77.84.26.13.43.2.5.31.06.11.06.64-.18 1.3Z\"/></svg>Conversar no WhatsApp</a>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;padding:.85rem 1.3rem;font:600 .98rem/1.1 var(--font-sans);letter-spacing:.01em;text-decoration:none;border:1.5px solid var(--color-ink);border-radius:2px;transition:transform .12s var(--ease-out-quint),box-shadow .18s var(--ease-out-quint),background-color .18s var(--ease-out-quint)}.ds-btn-solid svg{width:1.15em;height:1.15em;flex:none}@media (hover:hover){.ds-btn-solid:hover{box-shadow:0 6px 14px -6px oklch(0.2 0.02 260 / 0.45)}}.ds-btn-solid:active{transform:translateY(1px);box-shadow:none;transition-duration:.06s}.ds-btn-solid:focus-visible{outline:2px solid var(--color-ink);outline-offset:3px}.ds-btn-solid{background:var(--color-ink);color:var(--color-paper)}"
+    },
+    {
+      "name": "Botão contornado",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Ação secundária (currículo PDF): contorno de tinta; no hover pega o papel sombreado.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14\"/></svg>Baixar currículo (PDF)</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;padding:.85rem 1.3rem;font:600 .98rem/1.1 var(--font-sans);letter-spacing:.01em;text-decoration:none;border:1.5px solid var(--color-ink);border-radius:2px;transition:transform .12s var(--ease-out-quint),box-shadow .18s var(--ease-out-quint),background-color .18s var(--ease-out-quint)}.ds-btn-line svg{width:1.15em;height:1.15em;flex:none}@media (hover:hover){.ds-btn-line:hover{box-shadow:0 6px 14px -6px oklch(0.2 0.02 260 / 0.45)}}.ds-btn-line:active{transform:translateY(1px);box-shadow:none;transition-duration:.06s}.ds-btn-line:focus-visible{outline:2px solid var(--color-ink);outline-offset:3px}.ds-btn-line{background:transparent;color:var(--color-ink)}@media (hover:hover){.ds-btn-line:hover{background:var(--color-paper-shade)}}"
+    },
+    {
+      "name": "Link de ação",
+      "kind": "custom",
+      "refersTo": "link-action",
+      "description": "Ação dentro do texto, com ícone e sublinhado em filete que escurece no hover.",
+      "html": "<a class=\"ds-link-action\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12.04 2.5c-5.24 0-9.5 4.24-9.5 9.47 0 1.67.44 3.3 1.28 4.74L2.5 21.5l4.94-1.29a9.5 9.5 0 0 0 4.6 1.17h.01c5.23 0 9.49-4.24 9.49-9.47a9.4 9.4 0 0 0-2.78-6.7 9.43 9.43 0 0 0-6.72-2.71Zm5.56 13.4c-.24.66-1.39 1.26-1.9 1.3-.49.05-.94.24-3.17-.66-2.68-1.05-4.38-3.8-4.51-3.97-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.93-2.21.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16 0 .38-.06.59.45.24.57.8 1.98.87 2.12.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.28-.12.54.15.26.68 1.11 1.45 1.8.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.35-.22.59-.13.24.09 1.51.71 1.77.84.26.13.43.2.5.31.06.11.06.64-.18 1.3Z\"/></svg>Conversar sobre Direito Civil</a>",
+      "css": ".ds-link-action{display:inline-flex;align-items:center;gap:.45rem;font:600 .95rem/1.3 var(--font-sans);color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-rule);text-underline-offset:.18em;text-decoration-thickness:1px;transition:text-decoration-color .18s var(--ease-out-quint)}.ds-link-action:hover{text-decoration-color:var(--color-ink)}.ds-link-action:focus-visible{outline:2px solid var(--color-ink);outline-offset:3px}.ds-link-action svg{width:1.05em;height:1.05em;flex:none}"
+    },
+    {
+      "name": "Abas adesivas",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Navegação: quatro abas fluorescentes na borda de corte; as das partes na faixa do meio da tela ficam puxadas (data-open), aria-current na primeira.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Índice\"><ul><li><a href=\"#\" data-tab=\"yellow\">Sobre</a></li><li><a href=\"#\" data-tab=\"pink\" data-open aria-current=\"location\">Atuação</a></li><li><a href=\"#\" data-tab=\"green\" data-open>Trajetória</a></li><li><a href=\"#\" data-tab=\"orange\">Contato</a></li></ul></nav>",
+      "css": ".ds-tabs ul{display:grid;grid-template-columns:2.5rem;justify-items:start;gap:.4rem;list-style:none;margin:0;padding:0;background:var(--color-cover);padding-block:.5rem}.ds-tabs a{display:flex;align-items:center;justify-content:center;width:1.95rem;height:6rem;writing-mode:vertical-rl;font:650 .78rem/1 var(--font-sans);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--color-ink);background:var(--tab);border-radius:0 3px 3px 0;box-shadow:0 2px 5px -2px oklch(0.15 0.05 22 / 0.5);transition:width .2s var(--ease-out-expo),box-shadow .2s var(--ease-out-expo)}.ds-tabs a[data-tab=yellow]{--tab:var(--color-tab-yellow)}.ds-tabs a[data-tab=pink]{--tab:var(--color-tab-pink)}.ds-tabs a[data-tab=green]{--tab:var(--color-tab-green)}.ds-tabs a[data-tab=orange]{--tab:var(--color-tab-orange)}.ds-tabs a[data-open],.ds-tabs a:focus-visible{width:2.5rem;box-shadow:0 4px 10px -3px oklch(0.15 0.05 22 / 0.6);transition-duration:.32s}@media (hover:hover){.ds-tabs a:hover{width:2.5rem;box-shadow:0 4px 10px -3px oklch(0.15 0.05 22 / 0.6);transition-duration:.32s}}.ds-tabs a:focus-visible{outline:2px solid var(--color-ink);outline-offset:-4px}"
+    },
+    {
+      "name": "Campo de formulário impresso",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Rótulo em caixa alta estreita e uma linha para preencher; seletor com a divisa da casa; foco escurece a linha e dá aguada laranja (parte Contato).",
+      "html": "<div class=\"ds-field\"><label for=\"ds-f1\">Seu nome</label><input id=\"ds-f1\" type=\"text\" required><label for=\"ds-f3\">Assunto</label><select id=\"ds-f3\"><option>Direito Civil</option><option>Direito do Consumidor</option></select><label for=\"ds-f2\">Mensagem</label><textarea id=\"ds-f2\" rows=\"3\" placeholder=\"Conte em poucas linhas o que está acontecendo.\"></textarea></div>",
+      "css": ".ds-field{display:grid;max-width:34rem;font-family:var(--font-serif);background:var(--color-paper);padding:1rem}.ds-field label{margin-top:1rem;font:600 .78rem/1 var(--font-sans);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--color-ink-soft)}.ds-field input,.ds-field select,.ds-field textarea{width:100%;margin-top:.35rem;padding:.55rem .15rem;font:inherit;color:var(--color-ink);caret-color:var(--color-rubric);background:transparent;border:0;border-bottom:1.5px solid var(--color-ink-soft);border-radius:0;transition:border-color .18s var(--ease-out-quint),background-color .18s var(--ease-out-quint)}.ds-field textarea{resize:vertical;line-height:1.62;background-image:repeating-linear-gradient(transparent 0 calc(1.62em - 1px),var(--color-rule) calc(1.62em - 1px) 1.62em)}.ds-field input:focus-visible,.ds-field select:focus-visible,.ds-field textarea:focus-visible{outline:none;border-bottom-color:var(--color-ink);background-color:color-mix(in oklch,var(--color-tab-orange) 22%,transparent)}.ds-field input:user-invalid,.ds-field textarea:user-invalid{border-bottom-color:var(--color-rubric)}.ds-field ::placeholder{color:var(--color-muted);font-style:italic}.ds-field select{appearance:none;padding-right:1.75rem;cursor:pointer;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23272a33' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\") no-repeat right .15rem center / 1.1rem}.ds-field select:focus-visible{background-color:color-mix(in oklch,var(--color-tab-orange) 22%,transparent)}"
+    },
+    {
+      "name": "Artigo do código",
+      "kind": "custom",
+      "refersTo": "article",
+      "description": "Assinatura do sistema: Título em rubrica, Seção, Art. numerado, caput com marca-texto, incisos romanos e remissão em itálico.",
+      "html": "<div class=\"ds-code\"><h2 class=\"ds-law-title\">Título I — Da advogada</h2><h3 class=\"ds-law-section\">Da experiência</h3><div class=\"ds-art\"><p><span class=\"ds-art-n\">Art. 10</span> <strong>Assistente Administrativa</strong>, com <mark class=\"ds-mark\" style=\"--mark:var(--color-tab-green)\">conferência de documentos</mark> e organização de registros.</p><ol class=\"ds-incisos\"><li>admissão e demissão;</li><li>apoio à folha;</li><li>atendimento ao público.</li></ol><p class=\"ds-note\">v. arts. 10 e 12</p></div></div>",
+      "css": ".ds-code{font:400 1.0625rem/1.62 var(--font-serif);color:var(--color-ink);background:var(--color-paper);padding:1.5rem;font-variant-numeric:oldstyle-nums proportional-nums}.ds-law-title{margin:0 0 1.6em;font-size:1.4rem;font-weight:600;line-height:1.12;font-variant-caps:all-small-caps;letter-spacing:.07em;text-align:center;color:var(--color-rubric)}.ds-law-section{margin:-.4em 0 1.2em;font-size:1em;font-weight:600;line-height:1.12;font-variant-caps:all-small-caps;letter-spacing:.08em;text-align:center;color:var(--color-ink-soft)}.ds-art{max-width:66ch}.ds-art p{margin:0}.ds-art-n{font-weight:700;color:var(--color-rubric);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}.ds-mark{--mark:var(--color-tab-yellow);color:inherit;background-color:transparent;background-image:linear-gradient(100deg,transparent .2em,color-mix(in oklch,var(--mark) 75%,transparent) .35em,color-mix(in oklch,var(--mark) 65%,transparent) calc(100% - .35em),transparent calc(100% - .15em));background-repeat:no-repeat;background-position:0 62%;background-size:100% .95em;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-inline:.12em;margin-inline:-.12em}.ds-incisos{list-style:none;margin:.55em 0 0;padding-left:1.4em;display:grid;gap:.3em;counter-reset:inciso}.ds-incisos>li{counter-increment:inciso}.ds-incisos>li::before{content:counter(inciso,upper-roman) \" \\2013\\00a0\";font-weight:600;font-variant-numeric:lining-nums}.ds-note{margin:.5em 0 0 1.4em!important;font-size:.88rem;font-style:italic;line-height:1.45;color:var(--color-muted)}"
+    },
+    {
+      "name": "Folha de rosto",
+      "kind": "custom",
+      "refersTo": "page",
+      "description": "Nome em corpo de capa, ofício em tinta (Archivo estreito), ementa de lei recuada com marca-texto rosa e assinatura em azul de caneta.",
+      "html": "<header class=\"ds-title-page\"><h1>Thalia Mirelly<span>de Oliveira</span></h1><p class=\"ds-role\">Advogada · OAB/AL 24.257</p><p class=\"ds-ementa\">Dispõe sobre a atuação em <mark class=\"ds-tp-mark\">Direito Civil e do Consumidor</mark> em Arapiraca e no Agreste alagoano.</p><p class=\"ds-signature\" aria-hidden=\"true\">Thalia Mirelly</p></header>",
+      "css": ".ds-title-page{text-align:center;background:var(--color-paper);color:var(--color-ink);padding:2rem 1.5rem;font-family:var(--font-serif)}.ds-title-page h1{margin:0;font-size:clamp(2.9rem,1.6rem + 5.2vw,5.6rem);font-weight:600;line-height:.98;letter-spacing:-.025em;font-variation-settings:\"opsz\" 60}.ds-title-page h1 span{display:block;margin-top:.12em;font-size:.42em;font-weight:400;font-style:italic;letter-spacing:0;color:var(--color-ink-soft)}.ds-role{margin:1.1rem 0 0;font:600 .82rem/1.2 var(--font-sans);letter-spacing:.16em;font-stretch:75%;text-transform:uppercase;color:var(--color-ink);font-variant-numeric:lining-nums tabular-nums}.ds-ementa{max-width:min(27ch,84%);margin:1.6rem 0 0 auto;font-size:clamp(1.1rem,1.04rem + .3vw,1.25rem);line-height:1.45;text-align:left;color:var(--color-ink-soft)}.ds-tp-mark{color:inherit;background-color:transparent;background-image:linear-gradient(100deg,transparent .2em,color-mix(in oklch,var(--color-tab-pink) 75%,transparent) .35em,color-mix(in oklch,var(--color-tab-pink) 65%,transparent) calc(100% - .35em),transparent calc(100% - .15em));background-repeat:no-repeat;background-position:0 62%;background-size:100% .95em;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-inline:.12em;margin-inline:-.12em}.ds-signature{margin:.4rem auto 0;width:fit-content;font-family:var(--font-script);font-size:clamp(2.3rem,1.8rem + 2vw,3.4rem);line-height:1.25;color:var(--color-pen);transform:rotate(-4deg)}@media (prefers-reduced-motion:no-preference){.ds-signature{animation:ds-assinar .9s cubic-bezier(.4,.1,.3,1) .35s backwards}}@keyframes ds-assinar{from{clip-path:inset(-1em calc(100% + .5em) -1em -.5em)}to{clip-path:inset(-1em -.5em)}}"
+    },
+    {
+      "name": "Contracapa",
+      "kind": "custom",
+      "refersTo": "back-cover",
+      "description": "O livro fecha no vermelho fechado: assinatura em tinta chapada, cargo estreito, navegação, filetes brancos translúcidos e o aviso do Provimento 205/2021.",
+      "html": "<footer class=\"ds-back-cover\"><p class=\"ds-bc-signature\">Thalia Mirelly</p><p class=\"ds-bc-role\">Advogada · OAB/AL 24.257</p><nav aria-label=\"Rodapé\"><a href=\"#\">Sobre</a><a href=\"#\">Atuação</a><a href=\"#\">Trajetória</a><a href=\"#\">Contato</a></nav><p class=\"ds-bc-fine\">Este site tem caráter meramente informativo, em conformidade com o Provimento nº 205/2021 do Conselho Federal da OAB. Não constitui oferta de serviços, captação de clientela ou promessa de resultado.</p></footer>",
+      "css": ".ds-back-cover{padding:2.5rem 1.5rem 2rem;background:var(--color-cover-deep);border-top:1px solid oklch(1 0 0 / .08);color:var(--color-cover-ink);font-family:var(--font-serif)}.ds-bc-signature{margin:0;font-family:var(--font-script);font-size:clamp(2.6rem,2rem + 2.5vw,3.8rem);line-height:1.1}.ds-bc-role{margin:.4rem 0 0;font:600 .78rem/1.3 var(--font-sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:var(--color-cover-muted)}.ds-back-cover nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2rem}.ds-back-cover a{font:600 .92rem/1.6 var(--font-sans);color:var(--color-cover-ink);text-decoration:underline;text-decoration-color:oklch(1 0 0 / .3);text-underline-offset:.18em}.ds-back-cover a:hover{text-decoration-color:currentColor}.ds-back-cover a:focus-visible{outline:2px solid var(--color-cover-ink);outline-offset:3px}.ds-bc-fine{max-width:80ch;margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid oklch(1 0 0 / .12);font-size:.88rem;line-height:1.55;color:var(--color-cover-muted)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Vade Mecum anotado",
+    "overview": "O site é o código de bolso de quem estudou para a OAB, aberto sobre a mesa: capa de tecido vermelho-código emoldurando folhas de papel bíblia branco-frio, texto em tinta preta, títulos e números de artigo em rubrica vermelha, abas adesivas fluorescentes presas na borda de corte e trechos passados a marca-texto. Atuação e trajetória não são \"seções\": são Títulos, Seções, Artigos, incisos e alíneas, com remissões (\"v. art. 9º\") que levam de uma competência ao artigo que a comprova. O cuidado com documentos que a advogada oferece aparece no próprio objeto, que é organizado, numerado e remissivo.\n\nA densidade é a de um livro de consulta: medida de leitura curta (66ch), entrelinha generosa (1,62), hierarquia feita por versalete, rubrica e numeração, nunca por caixas, cartões ou ícones. O desenho é físico e tem materiais: o tecido da capa tem trama, o bloco de páginas tem espessura na borda, a abertura tem sombra na lombada, a aba tem cola e sombra curta. O movimento é de papel: curto, decidido, desacelerando no fim, e cada gesto acontece uma vez.\n\nRecusa confirmada: o site de advocacia azul-marinho e dourado, com balança, colunas, martelo e fotos de estante; e o currículo-template de foto ao lado de linha do tempo. A rota irmã `/curriculo` é o mesmo mundo em registro sóbrio: mesma tinta, mesma rubrica, mesmas fontes de texto, sem capa, abas, marca-texto nem assinatura.",
+    "keyCharacteristics": [
+      "Livro aberto sobre a capa vermelha: duas páginas por abertura no desktop, páginas empilhadas no celular.",
+      "A gramática do código (Título → Seção → Art. → incisos → alíneas → remissão) é a estrutura de toda a informação.",
+      "Cada cor tem um dono só, e a ação é sempre tinta preta.",
+      "Três vozes tipográficas: serifa para o texto, Archivo estreito (75%) para o aparato do livro, Pinyon Script só para a assinatura.",
+      "Quatro gestos de movimento, cada um uma vez: a assinatura escrita, o marca-texto passado, a aba puxada, a remissão que pinta o número de destino.",
+      "Tudo funciona sem JS e com `prefers-reduced-motion`: o estado final já está no CSS.",
+      "Publicidade conforme o Provimento nº 205/2021 do CFOAB: informativa, discreta e sóbria."
+    ],
+    "rules": [
+      {
+        "name": "A Regra do Dono Único",
+        "body": "Cada cor tem um dono só: capa = moldura e contracapa; rubrica = títulos e números de artigo; abas e marca-texto = navegação e ênfase da parte; tinta preta sólida = ação; azul de caneta = assinatura. Uma cor nunca empresta o papel de outra.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Cor da Parte",
+        "body": "Cada parte do livro tem a sua aba — Sobre amarelo, Atuação rosa, Trajetória verde, Contato laranja — e tudo o que destaca dentro dela (marca-texto, foco de campo, traço da remissão no número do artigo) usa a cor dessa aba. Todo artigo declara a aba da sua parte. A seleção de texto é amarela em qualquer parte, como o marca-texto de quem sublinha por conta própria.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Papel Frio",
+        "body": "O papel é branco-frio (matiz 250, croma ≤ 0,008). Creme, marfim, sépia ou \"papel envelhecido\" são outro livro.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra das Três Vozes",
+        "body": "Serifa é a lei (texto e display); Archivo é o aparato do livro (abas, cabeços, fólios, rótulos, botões); Pinyon Script é só a assinatura, e aparece exatamente duas vezes: folha de rosto e contracapa. Uma voz não invade o lugar da outra.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Aparato Estreito",
+        "body": "Todo aparato em caixa alta (abas, cabeço corrido, fólio, linha de ofício, colofão, rótulos de campo, cargo da contracapa) usa Archivo a 75% de largura (`font-stretch: 75%`, declarado depois do atalho `font`, que zera a largura). Botões e links de ação ficam na largura normal: são para ler e clicar, não para indexar.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra dos Dois Algarismos",
+        "body": "O texto corrido usa algarismos de texto proporcionais (`oldstyle-nums proportional-nums` no `body`); o que se consulta — número de artigo, período, fólio, número da OAB — usa algarismos alinhados e tabulares.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Numeração de Lei",
+        "body": "Artigo ordinal de 1º a 9º e cardinal a partir de 10, numerado em sequência corrida pela página (`ARTICLES` em `src/data/site.ts`); incisos em romano com travessão (\"I –\"); alíneas em minúscula com parêntese (\"a)\"); \"Parágrafo único.\" no lugar do número quando o artigo complementa o anterior. O cabeço corrido de cada página é o intervalo dos artigos que ela contém, gerado por `artSpan()` (\"Art. 13\", \"Arts. 4º e 5º\", \"Arts. 1º a 3º\"), e cada remissão liga ao seu artigo pelo número. A numeração é gerada, nunca digitada à mão.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Objeto Físico",
+        "body": "Sombra existe só para um objeto que existe no mundo do livro. Cartões flutuantes, painéis com sombra e blocos \"elevados\" dentro da página não existem, e a capa não imita relevo: o que está gravado nela é tinta chapada.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar a gramática do código para toda informação nova: Título (rubrica, versalete) → Seção → Art. numerado pela lista `ARTICLES` → incisos → alíneas, com remissão em itálico miúdo apontando para o artigo que comprova.",
+      "**Do** dar a cada cor um dono só: rubrica só para títulos e números de artigo; aba e marca-texto na cor da parte; tinta preta sólida para toda ação; azul de caneta só na assinatura.",
+      "**Do** manter o nome e o número de inscrição juntos (Advogada · OAB/AL 24.257) na folha de rosto, na parte Contato, na contracapa e no currículo.",
+      "**Do** manter o aviso legal do Provimento nº 205/2021 na contracapa, em nota legível (contraste AA sobre o vermelho fechado).",
+      "**Do** escrever o estado final no CSS e animar só a partir dele: todo gesto precisa funcionar sem JS e desligar com `prefers-reduced-motion`.",
+      "**Do** restringir hover a `(hover: hover)`; no toque, o hover preso deixaria duas abas puxadas.",
+      "**Do** usar os ícones SVG do `Icon.astro` (traço único de 1,75; o do WhatsApp é a marca preenchida), sempre ao lado de texto e na cor do texto."
+    ],
+    "donts": [
+      "**Don't** usar azul-marinho e dourado como paleta, balança, colunas, martelo, estante de livros ou qualquer símbolo de clichê jurídico (o azul de caneta da assinatura é tinta de autógrafo, não marinho de marca).",
+      "**Don't** criar números de desempenho, contadores, selos, estrelas, depoimentos, logos de clientes ou \"casos ganhos\": o Provimento nº 205/2021 proíbe, e não existem. Os números do livro (artigo, fólio, período, OAB) são numeração, não prova.",
+      "**Don't** mostrar preço, condição de pagamento, comparação com colegas ou promessa de resultado, nem desenhar urgência (contagem regressiva, faixa piscando, pop-up de captação).",
+      "**Don't** pintar ação de rubrica ou de fluorescente: botão e link de ação são tinta.",
+      "**Don't** usar marca-texto como enfeite ou em título; é ênfase de um trecho curto do texto, na cor da parte.",
+      "**Don't** pôr sobretítulo em caixa alta acima de título; o cabeço corrido é aparato da página, separado por filete, e não rotula o Título abaixo dele.",
+      "**Don't** usar creme, marfim ou textura de papel envelhecido; o papel é branco-frio.",
+      "**Don't** usar Pinyon Script fora da assinatura, nem azul de caneta fora dela.",
+      "**Don't** criar cartões com sombra dentro da página; a única sombra é de objeto (livro, aba, tinta do botão).",
+      "**Don't** imitar relevo na capa (sombra de texto de gravação, bisel, brilho); o que está gravado nela é tinta chapada.",
+      "**Don't** levar capa, abas, marca-texto, assinatura ou animação para o currículo; ele é o registro sóbrio do mesmo mundo."
+    ]
+  }
+}

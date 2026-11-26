@@ -15,10 +15,7 @@ import { profile } from '../data/site';
       decoding="async"
     />
   </div>
-  <figcaption>
-    {profile.name}
-    <span>{profile.city}, {profile.state}</span>
-  </figcaption>
+  <figcaption>{profile.name}</figcaption>
 </figure>
 
 <style>
@@ -32,7 +29,7 @@ import { profile } from '../data/site';
     justify-content: center;
   }
   .frame {
-    width: min(13rem, 56vw);
+    width: min(9.5rem, 44vw);
     padding: 0.35rem;
     border: 1px solid var(--color-ink);
     outline: 1px solid var(--color-ink);
@@ -55,11 +52,12 @@ import { profile } from '../data/site';
     text-align: center;
     color: var(--color-ink-soft);
   }
-  figcaption span {
-    display: block;
-    color: var(--color-muted);
-  }
 
+  @media (min-width: 30rem) {
+    .frame {
+      width: min(13rem, 56vw);
+    }
+  }
   @media (min-width: 64rem) {
     .frame {
       width: min(24rem, 78%);

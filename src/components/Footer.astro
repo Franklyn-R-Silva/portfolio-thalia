@@ -47,11 +47,8 @@ const year = new Date().getFullYear();
     font-family: var(--font-script);
     font-size: clamp(2.6rem, 2rem + 2.5vw, 3.8rem);
     line-height: 1.1;
-    /* gravação a seco: luz por cima, sombra por baixo */
+    /* gravada na capa: tinta chapada, sem relevo imitado */
     color: var(--color-cover-ink);
-    text-shadow:
-      0 -1px 0 oklch(0 0 0 / 0.35),
-      0 1px 0 oklch(1 0 0 / 0.12);
   }
   .role {
     margin-top: 0.4rem;
@@ -60,6 +57,7 @@ const year = new Date().getFullYear();
     text-transform: uppercase;
     color: var(--color-cover-muted);
     font-variant-numeric: lining-nums;
+    font-stretch: 75%;
   }
   ul {
     display: flex;

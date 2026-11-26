@@ -29,12 +29,12 @@ Advogada recém-inscrita que já chega com anos de rotina administrativa real: c
 
 ## Capabilities and Constraints
 
-- Site estático em Astro + Tailwind v4, deploy previsto no Cloudflare Pages. Conteúdo centralizado em `src/data/site.ts`.
+- Site estático em Astro + Tailwind v4, publicado em https://thalia.devfrs.com pelo Cloudflare Workers Builds (deploy automático a cada push na main). Conteúdo centralizado em `src/data/site.ts`.
 - Inscrição: **OAB/AL 24.257** (informada pelo usuário em 26/11/2026; não conferida no CNA).
 - Publicidade segue o **Provimento nº 205/2021 do CFOAB**: caráter informativo, discrição e sobriedade; sem promessa de resultado, sem preço ou condição de pagamento, sem comparação com colegas, sem depoimentos de clientes, sem captação de clientela. O aviso legal no rodapé permanece.
 - Contatos: WhatsApp (82) 9 9698-4433 (confirmado). E-mail e LinkedIn: em aberto (TODO em `site.ts`; o link só aparece quando preenchido).
 - Currículo em PDF gerado a partir do próprio site (página `/curriculo`).
-- Domínio: em aberto. Sem homepage publicada por enquanto.
+- Domínio: https://thalia.devfrs.com (subdomínio do devfrs.com). Um `.adv.br` próprio continua opcional.
 
 ## Brand Commitments
 

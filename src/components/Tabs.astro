@@ -46,6 +46,7 @@ import { nav } from '../data/site';
     height: clamp(4.5rem, 14vh, 7.25rem);
     writing-mode: vertical-rl;
     font: 650 0.78rem/1 var(--font-sans);
+    font-stretch: 75%; /* depois do atalho font, que zera o stretch */
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
@@ -71,7 +72,7 @@ import { nav } from '../data/site';
     --tab: var(--color-tab-orange);
   }
   a:focus-visible,
-  a[aria-current] {
+  a[data-open] {
     width: var(--spacing-tab);
     box-shadow: 0 4px 10px -3px oklch(0.15 0.05 22 / 0.6);
     transition-duration: 0.32s;
@@ -95,23 +96,29 @@ import { nav } from '../data/site';
 </style>
 
 <script>
-  // Scroll-spy: a aba da parte que está no meio da tela fica puxada.
+  // Scroll-spy: puxa as abas de tudo o que está na faixa do meio da tela.
+  // No desktop as duas páginas da abertura cruzam a faixa juntas, então as
+  // duas abas saem; aria-current fica só na primeira, em ordem de leitura.
   const links = new Map(
     [...document.querySelectorAll<HTMLAnchorElement>('.tabs a')].map((a) => [a.hash.slice(1), a])
   );
-  const parts = document.querySelectorAll<HTMLElement>('[data-part]');
+  const inBand = new Set<Element>();
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const current = entry.target.getAttribute('data-part');
-        links.forEach((a, key) => {
-          if (key === current) a.setAttribute('aria-current', 'location');
-          else a.removeAttribute('aria-current');
-        });
+        if (entry.isIntersecting) inBand.add(entry.target);
+        else inBand.delete(entry.target);
       }
+      if (inBand.size === 0) return; // entre aberturas: mantém a última
+      const open = new Set([...inBand].map((el) => el.getAttribute('data-part')));
+      const current = [...links.keys()].find((key) => open.has(key));
+      links.forEach((a, key) => {
+        a.toggleAttribute('data-open', open.has(key));
+        if (key === current) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
     },
     { rootMargin: '-45% 0px -50% 0px' }
   );
-  parts.forEach((p) => io.observe(p));
+  document.querySelectorAll('[data-part]').forEach((p) => io.observe(p));
 </script>

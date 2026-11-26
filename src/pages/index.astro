@@ -12,7 +12,7 @@ import Experience from '../components/Experience.astro';
 import Contact from '../components/Contact.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Footer from '../components/Footer.astro';
-import { profile } from '../data/site';
+import { artSpan } from '../data/site';
 ---
 
 <Base>
@@ -23,12 +23,12 @@ import { profile } from '../data/site';
       <TitlePage slot="right" />
     </Spread>
 
-    <Spread heads={[profile.name, 'Das áreas de atuação']} folios={[1, 2]}>
+    <Spread heads={[artSpan('sobre-quem', 'sobre-jeito'), artSpan('civil', 'consumidor')]} folios={[1, 2]}>
       <About slot="left" />
       <PracticeAreas slot="right" />
     </Spread>
 
-    <Spread heads={[profile.name, 'Da trajetória']} folios={[3, 4]}>
+    <Spread heads={[artSpan('atendimento', 'cursos'), artSpan('zap', 'aprendiz')]} folios={[3, 4]}>
       <Fragment slot="left">
         <Approach />
         <Formation />
@@ -36,7 +36,7 @@ import { profile } from '../data/site';
       <Experience slot="right" />
     </Spread>
 
-    <Spread heads={[profile.name, 'Do contato']} folios={[5, 6]}>
+    <Spread heads={[artSpan('contato'), artSpan('contato')]} folios={[5, 6]}>
       <Contact slot="left" />
       <ContactForm slot="right" />
     </Spread>

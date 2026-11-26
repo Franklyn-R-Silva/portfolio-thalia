@@ -11,7 +11,7 @@ const { formation } = timeline;
 
   {
     formation.items.map((item) => (
-      <Article id={item.id}>
+      <Article id={item.id} tab="green">
         <Fragment slot="caput">
           <strong>{item.title}</strong>, {item.id === 'inscricao' ? <mark data-tab="green">{item.org}</mark> : item.org}{item.period && <span class="period"> ({item.period})</span>}.
         </Fragment>
@@ -19,12 +19,11 @@ const { formation } = timeline;
     ))
   }
 
-  <div class="art">
-    <p><span class="art-n">Parágrafo único.</span> {formation.coursesLead}</p>
+  <Article id="cursos" text={formation.coursesLead} tab="green">
     <ol class="alineas">
       {formation.courses.map((c) => <li>{c}</li>)}
     </ol>
-  </div>
+  </Article>
 </section>
 
 <style>

@@ -2,7 +2,7 @@
  * Fonte única de conteúdo: o site (index.astro) e o currículo (/curriculo e o
  * PDF gerado dele) leem tudo daqui.
  *
- * ⚠️ Em aberto (procure por "TODO"): e-mail, LinkedIn e domínio final.
+ * ⚠️ Em aberto (procure por "TODO"): e-mail e LinkedIn.
  * Publicidade segue o Provimento nº 205/2021 do CFOAB: tom informativo, sem
  * promessa de resultado, preço, comparação ou depoimento de cliente.
  */
@@ -10,7 +10,7 @@
 const whatsappDigits = '5582996984433'; // 55 (BR) + 82 (AL) + número
 
 export const site = {
-  url: 'https://thaliamirelly.adv.br', // TODO: domínio final (ainda sem DNS em 26/11/2026)
+  url: 'https://thalia.devfrs.com', // se registrar um .adv.br, troque aqui e em astro.config.mjs
   lang: 'pt-BR',
   title: 'Thalia Mirelly · Advogada · OAB/AL 24.257',
   description:
@@ -28,7 +28,10 @@ export const profile = {
   stateAbbr: 'AL',
   education: 'Bacharel em Direito · Faculdade Cesmac do Agreste',
   areas: ['Direito Civil', 'Direito do Consumidor'],
-  /** Ementa da folha de rosto: quem é e o que faz, em duas linhas. */
+  /** Ementa da folha de rosto, no formato de ementa de lei. */
+  ementa: 'Dispõe sobre a atuação em Direito Civil e do Consumidor em Arapiraca e no Agreste alagoano.',
+  ementaHighlight: 'Direito Civil e do Consumidor',
+  /** Resumo do currículo (PDF) e da descrição. */
   summary:
     'Direito Civil e do Consumidor em Arapiraca e no Agreste alagoano, com escuta atenta, linguagem sem juridiquês e cuidado com cada documento.',
 } as const;
@@ -67,6 +70,7 @@ const ARTICLES = [
   'atendimento',
   'bacharelado',
   'inscricao',
+  'cursos',
   'zap',
   'auxiliar',
   'aprendiz',
@@ -81,11 +85,11 @@ export function art(id: ArticleId): string {
   return n < 10 ? `${n}º` : String(n);
 }
 
-/** Remissão: "art. 9º" ou "arts. 9º e 11". */
-export function refs(ids: readonly ArticleId[]): string {
-  const nums = ids.map(art);
-  if (nums.length === 1) return `art. ${nums[0]}`;
-  return `arts. ${nums.slice(0, -1).join(', ')} e ${nums.at(-1)}`;
+/** Cabeço corrido: "Art. 13", "Arts. 4º e 5º" ou "Arts. 1º a 3º". */
+export function artSpan(first: ArticleId, last: ArticleId = first): string {
+  const gap = ARTICLES.indexOf(last) - ARTICLES.indexOf(first);
+  if (gap === 0) return `Art. ${art(first)}`;
+  return `Arts. ${art(first)} ${gap === 1 ? 'e' : 'a'} ${art(last)}`;
 }
 
 export const about = {
@@ -102,7 +106,7 @@ export const about = {
     },
     {
       id: 'sobre-jeito',
-      text: 'Acredito numa advocacia que ouve antes de responder. Cada pessoa chega com uma história e uma preocupação, e o meu papel é traduzir o Direito em orientações claras, para que você entenda suas opções e decida com segurança.',
+      text: 'Acredito numa advocacia que ouve antes de responder. Cada pessoa chega com uma história e uma preocupação, e o meu papel é traduzir o Direito em orientações claras, sem juridiquês, para que você entenda suas opções e decida com segurança.',
       highlight: 'ouve antes de responder',
     },
   ],

@@ -9,7 +9,7 @@ import Icon from './Icon.astro';
 
   {
     practiceAreas.areas.map((area) => (
-      <Article id={area.id} note={area.note}>
+      <Article id={area.id} note={area.note} tab="pink">
         <Fragment slot="caput">
           <mark data-tab="pink">{area.name}</mark>. {area.lead}
         </Fragment>

@@ -34,8 +34,8 @@ const channels = [
               {...(c.download ? { download: '' } : {})}
             >
               <Icon name={c.icon} />
-              {c.value}
-            </a>{i === channels.length - 1 ? '.' : ';'}
+              {c.value}</a
+            >{i === channels.length - 1 ? '.' : ';'}
           </li>
         ))
       }

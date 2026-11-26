@@ -1,6 +1,9 @@
 ---
 import { profile, contact } from '../data/site';
 import Icon from './Icon.astro';
+
+const [ementaBefore, ementaAfter] = profile.ementa.split(profile.ementaHighlight, 2);
+const year = new Date().getFullYear();
 ---
 
 <header class="title-page">
@@ -12,7 +15,7 @@ import Icon from './Icon.astro';
     <p class="role">{profile.role} <span aria-hidden="true">·</span> {profile.oab}</p>
   </div>
 
-  <p class="summary">{profile.summary}</p>
+  <p class="ementa">{ementaBefore}<mark data-tab="pink">{profile.ementaHighlight}</mark>{ementaAfter}</p>
 
   <p class="signature" aria-hidden="true">{profile.shortName}</p>
   <script is:inline>
@@ -37,10 +40,7 @@ import Icon from './Icon.astro';
     </a>
   </div>
 
-  <p class="imprint">
-    {profile.areas.join(' · ')}
-    <span>{profile.city} — {profile.state}</span>
-  </p>
+  <p class="imprint">{profile.city} · {profile.state} · {year}</p>
 </header>
 
 <style>
@@ -71,14 +71,17 @@ import Icon from './Icon.astro';
     font: 600 0.82rem/1.2 var(--font-sans);
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--color-rubric);
+    font-stretch: 75%;
+    color: var(--color-ink);
     font-variant-numeric: lining-nums tabular-nums;
   }
-  .summary {
-    max-width: 36ch;
-    margin: 1.5rem auto 0;
+  /* ementa de lei: bloco recuado à direita, alinhado à esquerda */
+  .ementa {
+    max-width: min(27ch, 84%);
+    margin: 1.6rem 0 0 auto;
     font-size: var(--text-lead);
-    line-height: 1.5;
+    line-height: 1.45;
+    text-align: left;
     color: var(--color-ink-soft);
   }
   /* autógrafo em caneta azul sobre a folha de rosto */
@@ -114,16 +117,17 @@ import Icon from './Icon.astro';
     gap: 0.7rem;
     margin-top: 1.2rem;
   }
+  /* colofão: só no desktop (no celular repetiria a ementa) */
   .imprint {
+    display: none;
     margin-top: auto;
     padding-top: 2rem;
     font: 500 var(--text-label) / 1.6 var(--font-sans);
+    font-stretch: 75%;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-muted);
-  }
-  .imprint span {
-    display: block;
+    font-variant-numeric: lining-nums;
   }
 
   @media (min-width: 30rem) {
@@ -137,8 +141,11 @@ import Icon from './Icon.astro';
     .top {
       margin-top: clamp(0rem, 4vh, 3rem);
     }
-    .summary {
+    .ementa {
       margin-top: 2rem;
+    }
+    .imprint {
+      display: block;
     }
     .actions {
       margin-top: 1.75rem;

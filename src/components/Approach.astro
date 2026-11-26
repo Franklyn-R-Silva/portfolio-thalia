@@ -5,7 +5,7 @@ import Article from './Article.astro';
 
 <section data-part="atuacao" aria-labelledby="atendimento-titulo">
   <h2 id="atendimento-titulo" class="law-title">{approach.title}</h2>
-  <Article id="atendimento" text={approach.lead}>
+  <Article id="atendimento" text={approach.lead} tab="pink">
     <ol class="incisos">
       {
         approach.steps.map((step) => (

@@ -1,8 +1,12 @@
 ---
-import { timeline, refs } from '../data/site';
+import { timeline, art } from '../data/site';
 import Article from './Article.astro';
 
 const { experience, skills } = timeline;
+// Competências com artigo que as comprova viram incisos com remissão; as
+// demais vão para o parágrafo único, sem prometer prova que o texto não tem.
+const proven = skills.items.filter((s) => s.refs.length > 0);
+const others = skills.items.filter((s) => s.refs.length === 0);
 ---
 
 <section data-part="trajetoria" aria-labelledby="experiencia-titulo">
@@ -23,18 +27,28 @@ const { experience, skills } = timeline;
   <h3 id="competencias-titulo" class="law-section">{skills.heading}</h3>
   <ol class="incisos skills">
     {
-      skills.items.map((s, i) => (
+      proven.map((s, i) => (
         <li>
-          {s.label}{s.refs.length > 0 && <span class="note-inline"> (v. <a href={`#art-${s.refs[0]}`}>{refs(s.refs)}</a>)</span>}{i === skills.items.length - 1 ? '.' : ';'}
+          {s.label}<span class="note-inline"> (v. {s.refs.length > 1 ? 'arts.' : 'art.'} {s.refs.map((id, j) => <>{j > 0 && (j === s.refs.length - 1 ? ' e ' : ', ')}<a href={`#art-${id}`}>{art(id)}</a></>)})</span>{i === proven.length - 1 ? '.' : ';'}
         </li>
       ))
     }
   </ol>
+  {
+    others.length > 0 && (
+      <p class="art paragrafo">
+        <span class="art-n">Parágrafo único.</span> Completam a trajetória: {others.map((s) => s.label.charAt(0).toLowerCase() + s.label.slice(1)).join('; ')}.
+      </p>
+    )
+  }
 </section>
 
 <style>
   .first {
     margin-top: 0;
+  }
+  .paragrafo {
+    margin-top: 0.9em;
   }
   .period {
     font-variant-numeric: lining-nums tabular-nums;

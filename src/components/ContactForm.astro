@@ -1,9 +1,10 @@
 ---
-import { contactSection } from '../data/site';
+import { contactSection, contact } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
-<form class="form" data-wa-form aria-labelledby="form-titulo">
+<!-- sem JS, o envio abre o wa.me direto (o WhatsApp lê o parâmetro "text") -->
+<form class="form" data-wa-form aria-labelledby="form-titulo" action={`https://wa.me/${contact.whatsappDigits}`} method="get" target="_blank">
   <h3 id="form-titulo" class="law-section first">{contactSection.formTitle}</h3>
 
   <label for="cf-name">Seu nome</label>
@@ -15,7 +16,7 @@ import Icon from './Icon.astro';
   </select>
 
   <label for="cf-message">Mensagem</label>
-  <textarea id="cf-message" name="message" rows="5" required placeholder="Conte em poucas linhas o que está acontecendo."></textarea>
+  <textarea id="cf-message" name="text" rows="5" required placeholder="Conte em poucas linhas o que está acontecendo."></textarea>
 
   <button class="btn btn--solid" type="submit">
     <Icon name="whatsapp" />
@@ -36,6 +37,7 @@ import Icon from './Icon.astro';
   label {
     margin-top: 1.4rem;
     font: 600 var(--text-label) / 1 var(--font-sans);
+    font-stretch: 75%;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-ink-soft);
@@ -55,6 +57,13 @@ import Icon from './Icon.astro';
     transition:
       border-color 0.18s var(--ease-out-quint),
       background-color 0.18s var(--ease-out-quint);
+  }
+  select {
+    appearance: none;
+    padding-right: 1.75rem;
+    cursor: pointer;
+    /* seta da casa, no traço dos ícones */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23272a33' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.15rem center / 1.1rem;
   }
   textarea {
     resize: vertical;
@@ -102,7 +111,7 @@ import Icon from './Icon.astro';
     const data = new FormData(form);
     const name = String(data.get('name') ?? '').trim();
     const subject = String(data.get('subject') ?? '').trim();
-    const message = String(data.get('message') ?? '').trim();
+    const message = String(data.get('text') ?? '').trim();
     const text = `Olá, Thalia! Meu nome é ${name}.\nAssunto: ${subject}.\n\n${message}`;
     window.open(contact.whatsappLink(text), '_blank', 'noopener');
   });

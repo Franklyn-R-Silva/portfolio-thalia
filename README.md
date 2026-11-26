@@ -24,7 +24,7 @@ navegação. Detalhes em `DESIGN.md` e no brief em `.impeccable/surfaces/`.
   e títulos), Archivo (abas e rótulos) e Pinyon Script (assinatura). Nada é
   carregado de serviços externos.
 - Retrato em **WebP** (`public/images/`), com o original em `src/assets/`.
-- Deploy no **Cloudflare Pages**.
+- Publicado em **https://thalia.devfrs.com** pelo **Cloudflare Workers Builds** (deploy automático a cada push na `main`).
 
 Requer Node 20+ (testado em Node 22).
 
@@ -86,7 +86,6 @@ commit do PDF novo.
 |---|---|---|
 | `contact.email` | `src/data/site.ts` | Vazio. O e-mail só aparece (site e currículo) quando preenchido. |
 | `contact.linkedin` | `src/data/site.ts` | Vazio. Mesmo comportamento do e-mail. |
-| `site.url` | `src/data/site.ts` e `astro.config.mjs` (`site`) | Domínio final; usado no canonical, no Open Graph e no JSON-LD. |
 
 Depois de preencher, rode `npm run curriculo` para o PDF trazer os contatos novos.
 
@@ -118,42 +117,33 @@ A página `/curriculo` também funciona no navegador (folha A4 centralizada,
 com o link "Baixar PDF") e pode ser impressa direto com Ctrl+P. Ela tem
 `noindex`, para não concorrer com a página principal nas buscas.
 
-Os dois arquivos gerados vão para o Git: o build do Cloudflare Pages não tem
+Os dois arquivos gerados vão para o Git: o build do Cloudflare não tem
 navegador e só copia o que está em `public/`.
 
 ---
 
-## Deploy no Cloudflare Pages
+## Deploy (Cloudflare Workers Builds)
+
+O repositório está conectado ao Cloudflare (Worker **`portfolio-thalia`**).
+**Cada push na `main` publica sozinho** em https://thalia.devfrs.com: o
+Cloudflare roda `npm run build` e depois `npx wrangler deploy`, que lê o
+`wrangler.jsonc` e serve a pasta `dist` como arquivos estáticos.
+
+Não apague o `wrangler.jsonc`: sem ele, o `wrangler deploy` tenta se
+autoconfigurar (`astro add cloudflare`), troca o site para SSR no meio do
+build e o deploy quebra.
 
 Se o conteúdo mudou, rode `npm run curriculo` antes e faça commit do PDF e
-da og-image.
+da og-image. Para publicar à mão (raro), `npx wrangler login` uma vez e
+depois `npm run deploy`.
 
-### Opção A — via linha de comando (Wrangler)
+### Domínio
 
-```bash
-npm run build
-npx wrangler pages deploy dist --project-name=thalia-mirelly
-```
-
-(É necessário `npx wrangler login` na primeira vez.) O atalho
-`npm run deploy` faz o build e o deploy em sequência.
-
-### Opção B — via Git (deploy contínuo)
-
-No painel do Cloudflare Pages → **Create project** → conectar o
-repositório. Configuração de build:
-
-| Campo | Valor |
-|---|---|
-| Framework preset | **Astro** |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-
-### Domínio próprio
-
-Em **Custom domains**, adicione o domínio e siga as instruções de DNS.
-Para `.adv.br` é exigida comprovação de inscrição na OAB no registro.br.
-Atualize `site.url` e `astro.config.mjs` com o domínio escolhido.
+Hoje: `thalia.devfrs.com` (subdomínio do devfrs.com, no mesmo Cloudflare).
+Para trocar por um domínio próprio, adicione-o em **Workers → portfolio-thalia
+→ Settings → Domains & Routes** e atualize `site.url` (`src/data/site.ts`) e
+`site` (`astro.config.mjs`). Para `.adv.br` o registro.br exige comprovação de
+inscrição na OAB.
 
 ---
 
